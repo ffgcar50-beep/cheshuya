@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог ящериц: фотографии, гекконы, поиск по названию и ареалу, профили видов.">
+  <meta name="theme-color" content="#e8f0ed">
+  <title>Каталог видов — Чешуя</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="species.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Чешуя — главная">Чешуя</a>
+      <nav class="nav" aria-label="Навигация по атласу">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" aria-current="page">Виды</a>
+        <a href="geckos.html">Гекконы</a>
+        <a href="explore.html">Викторина</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Виды</span></nav>
+    <section id="catalog" class="atlas" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h1 id="catalog-title" tabindex="-1">Каталог ящериц</h1>
+
+      </div>
+      <div class="atlas-toolbar" id="atlas-toolbar">
+        <div class="filter-stack">
+      <div class="group-bar" role="group" aria-label="Группа ящериц">
+          <button type="button" class="group-button" data-group="all" aria-pressed="true" aria-controls="species-grid">Все ящерицы</button>
+          <button type="button" class="group-button" data-group="gecko" aria-pressed="false" aria-controls="species-grid">Гекконы</button>
+          <button type="button" class="group-button" data-group="other" aria-pressed="false" aria-controls="species-grid">Другие ящерицы</button>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Фильтр по среде обитания">
+          <button type="button" class="filter-button" data-filter="all" aria-pressed="true" aria-controls="species-grid">Все среды</button>
+          <button type="button" class="filter-button" data-filter="тропики" aria-pressed="false" aria-controls="species-grid">Тропики</button>
+          <button type="button" class="filter-button" data-filter="засушливые" aria-pressed="false" aria-controls="species-grid">Засушливые</button>
+          <button type="button" class="filter-button" data-filter="побережье" aria-pressed="false" aria-controls="species-grid">Побережья</button>
+        </div>
+        </div>
+        <div class="search-field">
+          <label for="species-search">Название или ареал</label>
+          <input id="species-search" type="search" placeholder="Например, бананоед или Мадагаскар" autocomplete="off" aria-controls="species-grid">
+        </div>
+      </div>
+      <div class="search-status"><p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="clear-search" id="clear-search" hidden>Сбросить фильтры</button></div>
+      <div id="species-grid" class="species-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h3 id="empty-title">Ничего не найдено</h3>
+        <p id="empty-copy">Попробуйте другое название или снимите фильтр.</p>
+        <button type="button" class="primary-button" id="reset-search">Показать все виды</button>
+      </div>
+      <noscript><p>Для поиска и открытия профилей включите JavaScript в браузере.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html">Чешуя</a>
+
+      <a href="sources.html">Источники и фотографии</a>
+    </div>
+  </footer>
+  <dialog id="species-profile" class="profile-dialog" aria-labelledby="profile-name">
+    <div class="profile-inner">
+      <form method="dialog"><button class="profile-close" type="submit" aria-label="Закрыть профиль">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Закрыть</span>
+      </button></form>
+      <nav class="profile-navigation" aria-label="Перейти к другому виду">
+        <button id="profile-prev" type="button" class="profile-prev">Предыдущий вид</button>
+        <p id="profile-position" class="profile-position" role="status"></p>
+        <button id="profile-next" type="button" class="profile-next">Следующий вид</button>
+      </nav>
+      <div class="profile-grid">
+        <figure class="profile-image">
+          <img id="profile-photo" alt="" width="720" height="720" hidden decoding="async">
+          <p class="photo-fallback" id="profile-fallback">Фотография недоступна.</p>
+          <figcaption class="photo-credit" id="profile-credit"></figcaption>
+        </figure>
+        <div class="profile-content">
+          <p class="species-habitat" id="profile-habitat"></p>
+          <h2 id="profile-name" tabindex="-1"></h2>
+          <p class="species-latin" id="profile-latin" lang="la"></p>
+          <p class="species-description" id="profile-description"></p>
+          <dl class="profile-facts" id="profile-facts"></dl>
+          <aside class="fact-callout"><h3>Особенность вида</h3><p id="profile-fact"></p></aside>
+          <section aria-labelledby="profile-sources-title"><h3 id="profile-sources-title">Научные источники</h3><ul id="profile-sources"></ul></section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

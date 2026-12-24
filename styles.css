@@ -1,0 +1,1130 @@
+/* Local SIL OFL fonts: Cormorant Garamond; Carlito subset under non-reserved family Cheshuya Text. Licenses: fonts-. */
+@font-face{font-family:'Read Cormorant';src:url('fonts-cormorant-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Read Cormorant';src:url('fonts-cormorant-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Read Cormorant';src:url('fonts-cormorant-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Cheshuya Text';src:url('fonts-text-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cheshuya Text';src:url('fonts-text-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cheshuya Text';src:url('fonts-text-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+/* Чешуя: a field folio. All dimensions use a 4px rhythm. */
+:root{
+ --paper:#f4f1e7;--paper-soft:#e9e9dc;--ink:#172a21;--muted:#4e6253;--line:#c8ccbd;
+ --forest:#142e23;--forest-dark:#0b2118;--fern:#c3d795;--fern-dark:#36523a;
+ --serif:"Read Cormorant",Georgia,serif;
+ --sans:"Cheshuya Text",Arial,sans-serif;
+ --frame:1440px;--gutter:clamp(20px,4vw,64px);
+ --fast:150ms;--ease:cubic-bezier(.2,0,0,1);
+ color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+figure,p,h1,h2,h3,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a,button,input{touch-action:manipulation}
+button,a,input{transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+:focus-visible{outline:3px solid #92531e;outline-offset:4px}
+::selection{background:var(--fern);color:var(--forest-dark)}
+.skip-link{position:fixed;z-index:3;top:8px;left:8px;padding:12px 20px;background:var(--paper);color:var(--ink);transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+.header-inner,.hero-inner,.biomes,.atlas,.sources,.footer-inner{width:min(100%,var(--frame));margin-inline:auto;padding-inline:var(--gutter)}
+.site-header{border-bottom:1px solid var(--line)}
+.header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--sans);font-weight:700;letter-spacing:.15em;font-size:24px;line-height:1;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand::before{content:"";width:22px;height:30px;flex-shrink:0;background:currentColor;clip-path:polygon(50% 0,100% 25%,100% 73%,50% 100%,0 73%,0 25%,50% 0,50% 8%,9% 29%,9% 69%,50% 91%,91% 69%,91% 29%,50% 8%,50% 0)}
+.brand span{border-inline-start:1px solid currentColor;padding-inline-start:12px;font-size:12px;font-weight:400;letter-spacing:0;line-height:1.35;max-width:100px}
+.nav{display:flex;gap:clamp(18px,3vw,48px)}
+.nav a{padding:10px 0;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;position:relative}
+.nav a::after{content:"";position:absolute;inset:auto 0 5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--fast) var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.hero{background:var(--forest);color:var(--paper);border-bottom:6px solid #384f36}
+.hero-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,6vw,92px);align-items:center;padding-block:clamp(40px,5vw,76px)}
+.hero-copy{position:relative;padding-block:12px}
+.hero-heading{font:400 clamp(3rem,5.75vw,6.2rem)/1.09 var(--serif);letter-spacing:-.043em;max-width:11ch}
+.hero-lead{font-size:clamp(16px,1.4vw,20px);line-height:1.55;color:#dce4d3;max-width:36ch;margin-top:24px}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:12px 22px;background:var(--forest);border:1px solid var(--forest);border-radius:3px;color:var(--paper);font-weight:700;text-decoration:none;font-size:15px}
+
+.hero .primary-button{background:var(--fern);border-color:var(--fern);color:var(--forest-dark);margin-top:28px}
+.primary-button:hover{background:#284633;color:#fff}
+.hero .primary-button:hover{background:#dce6b7;border-color:#dce6b7;color:var(--forest-dark)}
+.hero :focus-visible,.site-footer :focus-visible{outline-color:#a8e8d2}
+.hero-detail{margin-top:36px;border-top:1px solid #52694e;padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#c6d6be;max-width:420px}
+.hero-detail span{white-space:normal}
+.hero-detail span:not(:first-child)::before{content:"·";margin-right:8px;color:#aebc8d}
+.hero-visual{margin:0;position:relative;min-width:0}
+.hero-photo{aspect-ratio:3/2;position:relative;background:var(--forest-dark);overflow:hidden;isolation:isolate;border:1px solid #61754e;border-radius:2px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo::after{content:"";position:absolute;inset:10px;pointer-events:none;border:1px solid rgba(227,235,202,.25)}
+.hero-visual::before{content:"";position:absolute;top:-12px;right:-12px;bottom:40px;left:12px;border:1px solid #798b5b;pointer-events:none;opacity:.65}
+.hero-caption{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 78px;column-gap:20px;padding:16px 0 0}
+.hero-index{font-family:var(--serif);font-size:clamp(15px,1.6vw,22px);line-height:1.35;color:#e5e9d8;grid-column:1}
+.hero-caption .photo-credit{grid-column:1;color:#c4d2b9;margin-top:6px}
+.hero-caption::after{content:"";grid-column:2;grid-row:1/3;min-height:52px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 74' fill='none' stroke='%23aabf88' stroke-width='1.25' stroke-linecap='round'%3E%3Cpath d='M7 67Q46 48 78 7M16 62Q20 36 39 28Q33 49 16 62M28 52Q34 25 52 21Q48 42 28 52M42 39Q49 12 68 10Q65 28 42 39M55 27Q68 3 82 4Q81 18 55 27M18 60Q40 67 52 56Q38 51 18 60M32 50Q54 54 68 40Q52 39 32 50M47 36Q68 40 77 25Q61 24 47 36'/%3E%3C/svg%3E")}
+.biomes,.atlas,.sources{padding-block:clamp(48px,6vw,84px)}
+.atlas,.sources{padding-top:0}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);align-items:end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
+.section-head h2{font:400 clamp(2rem,3.8vw,3.55rem)/1.15 var(--serif);letter-spacing:-.04em}
+.section-copy{color:var(--muted);max-width:54ch;font-size:15px;line-height:1.55}
+.biome-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.biome-card{min-height:200px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:24px;border:1px solid #b9c3aa;background:#dce7ce;border-radius:2px;color:var(--ink);position:relative;isolation:isolate;overflow:hidden}
+.biome-card:nth-child(2){background:#e8dfc7;border-color:#cfc4a9}
+.biome-card:nth-child(3){background:#dbe5e1;border-color:#b9c9c4}
+.biome-card:hover{border-color:var(--fern-dark);background:#d0dfbc}
+.biome-card:nth-child(2):hover{background:#e0d1ad}
+.biome-card:nth-child(3):hover{background:#c9dcd4}
+.biome-card>span{position:relative;z-index:1}
+.biome-name{font:400 clamp(21px,2.1vw,30px)/1.25 var(--serif);letter-spacing:-.025em}
+.biome-card>span:nth-child(2){font-size:14px;line-height:1.5;max-width:32ch;padding-right:2px}
+.biome-number{font-weight:700;font-size:14px;margin-top:auto;padding-top:12px;padding-right:84px}
+
+.biome-card::after{content:"";width:106px;height:76px;position:absolute;bottom:12px;right:12px;opacity:.72;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 76' fill='none' stroke='%23536f46' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M24 72Q55 39 88 4M31 63Q18 32 34 22Q43 42 31 63M47 48Q40 21 51 12Q58 27 47 48M62 31Q56 9 70 4Q73 17 62 31M37 58Q65 64 79 48Q57 44 37 58M51 42Q75 43 90 28Q69 23 51 42M65 27Q87 26 99 10Q80 13 65 27'/%3E%3C/svg%3E")}
+.biome-card:nth-child(2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 76' fill='none' stroke='%237c6b41' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='m3 62 24-19 18 8 19-30 20 8 19 31M3 70l32-7 32 4 36-8M17 56l10-13 9 15M64 21l9 23 11-15M76 58l16 5'/%3E%3C/svg%3E")}
+.biome-card:nth-child(3)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 76' fill='none' stroke='%2352736b' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M11 70q12-9 24-2t23 0 35 0M3 59q14-9 28-2t24 0 39 0M13 48q13-9 27-3t24 0 34 0M1 34 22 17l9 4L45 7l21 8 16 17'/%3E%3C/svg%3E")}
+.atlas-toolbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.65fr);align-items:end;gap:20px}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter-button{min-height:44px;background:transparent;border:1px solid var(--line);border-radius:3px;font-size:14px;font-weight:700;padding:10px 15px;white-space:normal}
+.filter-button:hover{background:#e3e7d8;border-color:#a1b29d}
+.filter-button[aria-pressed=true]{color:var(--paper);border-color:var(--forest);background:var(--forest)}
+.search-field{min-width:0;display:grid;gap:5px}
+.search-field label{font-size:14px;color:var(--muted);font-weight:700}
+.search-field input{width:100%;min-height:44px;background:#fcfaf2;border:1px solid #aeb8a7;border-radius:3px;padding:9px 12px;min-width:0}
+.search-field input::placeholder{color:#626b61;font-size:14px;opacity:1}
+.result-count{font-size:14px;color:var(--muted);margin:18px 0}
+.species-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.species-card{grid-column:span 2;display:flex;flex-direction:column;min-width:0;border-bottom:1px solid #acbaa8;padding-bottom:12px}
+.species-card:nth-child(-n+2 of .species-card:not([hidden])){grid-column:span 3}
+.species-photo{background:#dfdfd1;aspect-ratio:4/3;overflow:hidden;border:1px solid #c0c6b5;border-radius:2px;margin-bottom:14px}
+.species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo{aspect-ratio:16/10}
+.species-photo img{width:100%;height:100%;object-fit:cover}
+.species-meta{display:flex;flex-direction:column;flex:1}
+.species-habitat{text-transform:uppercase;letter-spacing:.055em;font-size:11.5px;line-height:1.4;font-weight:700;color:#446144;display:flex;align-items:center;gap:6px}
+.species-habitat::before{content:"";height:7px;width:7px;background:#597b4d;border-radius:50%;flex:none}
+.species-name{font:400 clamp(20px,2vw,29px)/1.3 var(--serif);letter-spacing:-.028em;margin-top:8px;overflow-wrap:anywhere}
+.species-latin{font-style:italic;color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
+.species-description{font-size:14px;line-height:1.55;color:#304536;margin-top:12px;overflow-wrap:anywhere}
+.species-actions{margin-top:auto;padding-top:14px}
+.species-button{background:transparent;border:0;border-bottom:1px solid transparent;min-height:44px;display:inline-flex;gap:16px;align-items:center;padding:8px 0;color:#315235;font-weight:700;font-size:14px}
+.species-button:hover{border-bottom-color:currentColor;color:#102917}
+.species-button svg{flex:none}
+.photo-fallback{height:100%;min-height:120px;display:grid;place-items:center;text-align:center;padding:24px;color:inherit;background:transparent;font-size:14px}
+.photo-credit{color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.photo-credit a{color:inherit}
+.empty-state{padding:48px 24px;border-block:1px solid var(--line);background:#e9ecdf;text-align:center}
+.empty-state h3{font:400 26px/1.25 var(--serif);margin-bottom:8px}
+.empty-state .primary-button{margin-top:20px}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.source-item{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
+.source-item h3{font:400 20px/1.3 var(--serif)}
+.source-item ul,#profile-sources{padding-inline-start:20px;margin-block:8px;font-size:14px}
+.source-item li+li,#profile-sources li+li{margin-top:4px}
+.photo-caption-text{font-weight:700;color:var(--ink)}
+.photo-observation{display:inline-block;margin-top:4px}
+.site-footer{background:var(--forest);color:#e8ebdc}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:40px}
+.footer-inner p{font-size:14px;color:#c5d3bd;max-width:32ch}
+.footer-inner>a:last-child{font-size:14px}
+.profile-dialog{border:1px solid #a4af98;border-radius:3px;width:min(1000px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 16px 56px #081c1480}
+.profile-dialog[open]{animation:profile-enter 250ms cubic-bezier(.05,.7,.1,1) both}
+.profile-dialog::backdrop{background:rgba(9,24,17,.78)}
+@keyframes profile-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.profile-inner{padding:24px 28px 32px}
+.profile-inner form{display:flex;justify-content:flex-end;margin-bottom:16px}
+.profile-close{display:inline-flex;align-items:center;min-height:44px;gap:8px;padding:8px 12px;background:transparent;border:1px solid var(--line);border-radius:3px;font-size:14px;font-weight:700}
+.profile-close:hover{background:#e1e6d6}
+.profile-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.profile-image{min-width:0}
+.profile-image img{width:100%;height:auto;max-height:470px;object-fit:contain;background:#e4ede8;border:1px solid var(--line)}
+.profile-image figcaption{margin-top:10px}
+.profile-image .photo-fallback{min-height:200px;background:#e4ede8}
+.profile-content h2{font:400 clamp(25px,3.1vw,41px)/1.2 var(--serif);letter-spacing:-.03em;margin-top:8px;overflow-wrap:anywhere}
+.profile-content .species-description{font-size:16px;line-height:1.55;margin-top:18px}
+.profile-facts{margin-top:18px;border-top:1px solid var(--line)}
+.profile-fact{display:grid;gap:8px;grid-template-columns:minmax(80px,.4fr) minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.profile-fact dt{font-weight:700;color:var(--muted)}
+.profile-fact dd{overflow-wrap:anywhere}
+.fact-callout{padding:18px;background:#dce8ce;margin-block:20px;color:#25412c;border-left:3px solid #5b7b4c}
+.profile-content h3{font-weight:700;font-size:16px}
+.fact-callout p{font-size:14px;margin-top:6px}
+@media (max-width:1050px){
+  .hero-inner{gap:36px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+  .hero-heading{font-size:clamp(38px,6vw,64px)}
+  .hero-detail{margin-top:24px}
+  .species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .species-card,.species-card:nth-child(-n+2 of .species-card:not([hidden])){grid-column:span 1}
+  .species-photo,.species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo{aspect-ratio:3/2}
+  .atlas-toolbar{grid-template-columns:1fr}
+  .search-field{max-width:540px}
+  .biome-card{padding:20px}
+}
+@media (max-width:760px){
+  .header-inner{min-height:76px;gap:12px}
+  .brand{font-size:21px;gap:8px}
+  .brand::before{width:16px;height:23px}
+  .brand span{display:none}
+  .nav{gap:16px}
+  .nav a{font-size:14px}
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding-block:32px 28px}
+  .hero-heading{font-size:clamp(46px,10.5vw,72px);max-width:11ch}
+  .hero-copy{padding:0}
+  .hero-lead{line-height:1.5;margin-top:18px;max-width:42ch}
+  .hero .primary-button{margin-top:20px}
+  .hero-detail{margin-top:20px;padding-top:12px}
+  .hero-visual::before{right:-6px;top:-6px;left:6px}
+  .hero-caption{grid-template-columns:minmax(0,1fr) 62px}
+  .section-head{grid-template-columns:1fr;gap:12px;padding-bottom:18px;margin-bottom:20px}
+  .biome-grid{grid-template-columns:1fr;gap:10px}
+  .biome-card{min-height:132px}
+  .biome-name{font-size:24px}
+  .biome-card>span:nth-child(2){max-width:calc(100% - 74px)}
+  .biome-card::after{width:84px;height:60px}
+  .footer-inner{align-items:flex-start;flex-wrap:wrap;gap:18px}
+  .footer-inner .brand span{display:inline}
+  .source-list{grid-template-columns:1fr}
+  .profile-inner{padding:14px 18px 24px}
+  .profile-grid{grid-template-columns:1fr;gap:18px}
+  .profile-image img{max-height:260px}
+}
+@media(max-width:520px){
+  :root{--gutter:18px}
+  .header-inner{min-height:64px;gap:10px}
+  .brand{font-size:18px;letter-spacing:.08em}
+  .nav{gap:10px}
+  .nav a{font-size:12.5px}
+  .hero-detail{gap:6px 12px}
+  .hero-detail span:last-child{flex-basis:100%}
+  .hero-detail span:last-child::before{display:none}
+  .hero-photo::after{inset:6px}
+  .species-grid{grid-template-columns:1fr;gap:28px}
+  .species-photo,.species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo{aspect-ratio:3/2}
+  .filter-bar{gap:6px}
+  .filter-button{padding:9px 12px;font-size:13px}
+  .photo-credit{font-size:12px}
+  .footer-inner{display:grid;gap:18px}
+}
+@media(max-width:350px){
+  :root{--gutter:14px}
+  .header-inner{gap:6px}
+  .brand{font-size:16px;gap:5px}
+  .nav{gap:8px}
+  .nav a{font-size:12px}
+  .hero-heading{font-size:45px}
+  .biome-card{padding:16px}
+  .biome-name{font-size:22px}
+  .profile-fact{grid-template-columns:1fr;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+.photo-exception{font-size:.875rem;line-height:1.45;color:#515e48;margin:.25rem 0 .4rem;font-weight:600;}
+
+/* The revised edition: cold forest / scientific archive. */
+:root{
+ --paper:#f8faf9;
+ --paper-soft:#eaf1ee;
+ --ink:#14231f;
+ --muted:#415850;
+ --line:#b8c8c0;
+ --forest:#003d2e;
+ --forest-dark:#09261e;
+ --fern:#b4ffda;
+ --fern-dark:#006a47;
+ --accent:#007c51;
+ --mono:var(--sans);
+}
+body{background:var(--paper);font-size:16px}
+:focus-visible{outline-color:#007853}
+.site-header{background:var(--paper);border-color:#a1b7ad}
+.brand{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;font-size:28px;gap:12px}
+.brand::before{color:var(--accent)}
+.brand span{padding-left:12px;font-family:var(--mono);font-size:10px;text-transform:uppercase;max-width:112px}
+.nav a{font-size:14px;font-weight:700}
+.hero{background:#e8f0ed;color:var(--ink);border:0;position:relative}
+.hero-inner{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:570px;gap:clamp(28px,4.2vw,65px);padding-block:clamp(32px,4vw,60px)}
+.hero-copy{padding:0}
+.hero-heading{font-size:clamp(3.2rem,6.4vw,6.6rem);letter-spacing:-.065em;line-height:1.04}
+.hero-heading em{font-style:normal;color:var(--accent)}
+.hero-lead{color:var(--muted);max-width:40ch;margin-top:24px}
+.hero .primary-button{background:#006b48;border-color:#006b48;color:#fff;min-height:52px;padding-inline:24px;border-radius:0}
+.hero .primary-button:hover{background:#004d37;border-color:#004d37;color:#fff}
+.primary-button{border-radius:0}
+.primary-button::after,.biome-number::after{content:none}
+.hero-detail{border-color:#a6bcb1;color:#415b50;font:400 12px/1.6 var(--mono);gap:8px 20px}
+.hero-detail span:not(:first-child)::before{color:#00734d}
+.hero-visual{padding:0}
+.hero-visual::before{border-color:#008855;top:-10px;right:-10px;bottom:40px;left:10px}
+.hero-photo{background:#10241d;border:0;border-radius:0;aspect-ratio:5/4}
+.hero-photo img{object-position:58% center}
+.hero-photo::after{content:none}
+.hero-caption{padding-block:13px 0;grid-template-columns:minmax(0,1fr) 72px}
+.hero-index{color:#173f32;font-family:var(--serif);font-size:17px}
+.hero-caption .photo-credit{color:#415850}
+.hero-caption::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 74' fill='none' stroke='%2300714b' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M7 67Q46 48 78 7M16 62Q20 36 39 28Q33 49 16 62M28 52Q34 25 52 21Q48 42 28 52M42 39Q49 12 68 10Q65 28 42 39M55 27Q68 3 82 4Q81 18 55 27M18 60Q40 67 52 56Q38 51 18 60M32 50Q54 54 68 40Q52 39 32 50M47 36Q68 40 77 25Q61 24 47 36'/%3E%3C/svg%3E")}
+.hero :focus-visible{outline-color:#007853}
+.biomes{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:clamp(32px,5vw,76px);padding-block:72px}
+.biomes .section-head{display:block;border:0;margin:0;padding:0;align-self:start}
+.biomes .section-copy{margin-top:24px;max-width:32ch}
+.section-head h2{letter-spacing:-.045em;line-height:1.08}
+.biome-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid #a6bfb1}
+.biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){display:grid;grid-template-columns:minmax(132px,.8fr) minmax(140px,1fr) 74px;min-height:104px;gap:16px;padding:24px 12px 24px 8px;align-items:center;background:transparent;border:0;border-bottom:1px solid #a6bfb1;border-radius:0}
+.biome-card:hover,.biome-card:nth-child(2):hover,.biome-card:nth-child(3):hover{background:#e6f3eb}
+.biome-card::after{content:none}
+.biome-name{font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:400;line-height:1.3}
+.biome-card>span:nth-child(2){font-size:14px;color:#415850}
+.biome-number{font:400 11px/1.5 var(--mono);margin:0;padding:0;color:#006b48;white-space:normal;text-align:right}
+.atlas .section-head{border-color:#a1b7ad;padding-bottom:24px}
+.filter-bar{gap:0;align-items:stretch}
+.filter-button{border-radius:0;border-color:#a8bdb2;background:#f8faf9;border-right:0}
+.filter-button:last-child{border-right:1px solid #a8bdb2}
+.filter-button[aria-pressed=true]{background:#006b48;border-color:#006b48;color:#fff}
+.filter-button:not([aria-pressed=true]):hover{background:#e2efe9}
+.search-field label{font:400 12px/1.5 var(--mono);color:var(--muted)}
+.search-field input{background:#fff;border-color:#a8bdb2;border-radius:0}
+.result-count{font:400 12px/1.5 var(--mono);margin:22px 0;color:#415850}
+.species-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 24px}
+.species-card{grid-column:span 4;border-color:#a1b7ad;padding-bottom:16px}
+.species-card:nth-child(1 of .species-card:not([hidden])){grid-column:span 7}
+.species-card:nth-child(2 of .species-card:not([hidden])){grid-column:span 5}
+.species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo{aspect-ratio:16/10}
+.species-card:nth-child(2 of .species-card:not([hidden])) .species-photo{aspect-ratio:8/7}
+.species-photo{border:0;border-radius:0;background:#e4ede8}
+.species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr);gap:28px;align-items:center;padding-bottom:24px}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-photo{aspect-ratio:16/9;margin:0}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta{display:grid;grid-template-columns:1fr minmax(120px,auto);align-items:end;column-gap:20px}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>*{grid-column:1}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>.species-actions{grid-column:2;grid-row:1/5;justify-self:end}
+.species-name{font-size:clamp(22px,2.4vw,34px);line-height:1.19}
+.species-habitat{font:400 11px/1.55 var(--mono);letter-spacing:.025em;color:#006443}
+.species-habitat::before{background:#007c51}
+.species-latin{font:400 13px/1.6 var(--mono);color:#445c51;overflow-wrap:anywhere}
+.species-description{color:#40584f}
+.species-button{color:#006443;border-bottom:1px solid #86a999;min-height:44px}
+.species-button:hover{color:#003d2e;background:#eaf4ef}
+.photo-credit{color:#445b51;font-size:13px}
+.photo-exception{color:#415850}
+.source-item h3{font-size:20px}
+.source-item a,#profile-sources a{color:#006443}
+.photo-caption-text{color:#263f35}
+.empty-state{background:#e8f0ec}
+.site-footer{background:#0b3226;color:#edf6f1}
+.footer-inner p{color:#c6ddd1}
+.site-footer .brand::before{color:#9fe9c0}
+.profile-dialog{border-color:#8ba89a;border-radius:0;box-shadow:none}
+.profile-dialog::backdrop{background:rgba(7,29,21,.78)}
+.profile-close{border-radius:0}
+.profile-image img{background:#e4ede8}
+.profile-fact{border-color:#b8c8c0}
+.profile-fact dt{color:#415850}
+.fact-callout{background:#dcefe5;color:#11452f;border-color:#008555}
+@media(max-width:1050px){
+  .hero-inner{min-height:auto;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .hero-heading{font-size:clamp(40px,6.25vw,68px)}
+  .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(130px,.8fr) minmax(0,1fr) 64px;gap:10px}
+  .species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .species-card,.species-card:nth-child(1 of .species-card:not([hidden])),.species-card:nth-child(2 of .species-card:not([hidden])){grid-column:span 1}
+  .species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo,.species-card:nth-child(2 of .species-card:not([hidden])) .species-photo{aspect-ratio:3/2}
+  .species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:1/-1}
+}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr;gap:30px}
+  .hero-heading{font-size:clamp(48px,10.5vw,76px)}
+  .hero-photo{aspect-ratio:3/2}
+  .hero-visual::before{right:-6px;top:-6px;left:6px}
+  .biomes{grid-template-columns:1fr;gap:24px;padding-block:48px}
+  .biomes .section-copy{margin-top:12px;max-width:54ch}
+  .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(105px,.75fr) minmax(0,1.25fr) 62px;gap:10px;min-height:100px;padding:16px 6px}
+  .biome-name{font-size:21px}
+  .biome-card>span:nth-child(2){max-width:none}
+  .species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta{display:flex}
+}
+@media(max-width:520px){
+ .brand{font-size:21px}
+ .nav a{font-size:12px}
+ .hero-detail{font-size:11px}
+ .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(0,1fr) 72px;gap:6px 12px}
+ .biome-card .biome-name{grid-column:1}
+ .biome-card>span:nth-child(2){grid-column:1;grid-row:2}
+ .biome-number{grid-column:2;grid-row:1/3;align-self:center}
+ .filter-bar{gap:6px}
+ .filter-button{border-right:1px solid #a8bdb2}
+ .species-grid{grid-template-columns:1fr}
+ .species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:1;display:flex;gap:0}
+ .species-card:nth-child(n+6 of .species-card:not([hidden])) .species-photo{aspect-ratio:3/2;margin-bottom:14px}
+ .species-name{font-size:26px}
+}
+@media(max-width:350px){
+ .brand{font-size:18px;gap:6px}
+ .nav{gap:8px}
+ .hero-heading{font-size:44px}
+}
+/* Craft pass: botanical illustration belongs in the negative space,
+   and not above the photograph or behind running text. */
+.hero-heading{letter-spacing:-.04em;font-size:clamp(3.2rem,6.2vw,6rem)}
+.section-head h2{letter-spacing:-.04em}
+.biomes .section-head::after{content:"";display:block;width:min(100%,242px);height:150px;margin-top:24px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 242 150' fill='none'%3E%3Cg stroke='%23007850' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.45'%3E%3Cpath d='M25 134Q111 120 186 14M39 130C13 99 24 72 52 62C58 90 55 110 39 130M60 121C34 81 51 39 77 25C91 59 81 98 60 121M81 105C61 74 75 29 99 10C114 40 104 79 81 105M105 87C96 58 110 17 137 6C145 36 131 67 105 87M132 62C131 37 151 15 178 9C177 31 156 51 132 62M42 129C76 149 130 140 151 110C116 104 76 112 42 129M70 117C107 134 159 116 171 86C131 88 95 96 70 117M92 101C135 119 188 92 197 61C151 63 118 79 92 101M118 79C153 94 204 62 213 39C173 35 147 55 118 79M148 48C179 63 221 34 228 15C195 17 169 31 148 48'/%3E%3Cpath opacity='.45' d='M39 130Q43 95 45 76M60 121Q61 76 75 40M81 105Q92 60 99 22M105 87Q125 43 135 14M132 62Q160 30 170 17M42 129Q100 128 140 117M70 117Q129 111 157 93M92 101Q151 91 184 70M118 79Q160 63 201 46M148 48Q194 31 219 22'/%3E%3C/g%3E%3C/svg%3E");opacity:.72}
+.profile-close:hover{background:#e2efe9}
+.search-field input::placeholder{color:#4d6358}
+.hero .photo-fallback{color:#eaf1ee}
+.species-photo .photo-fallback{color:#415850}
+.fact-callout{border-left:0;border:1px solid #a1c9b3}
+@media(max-width:1050px){.hero-heading{font-size:clamp(40px,6.25vw,68px)}}
+@media(max-width:760px){.hero-heading{font-size:clamp(48px,10.5vw,76px)}.biomes .section-head::after{display:none}}
+@media(max-width:350px){.hero-heading{font-size:44px}}
+/* Live preview refinement: photo-only frame; respect the portrait source. */
+.hero-visual::before{content:none}
+.hero-photo::after{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid rgba(180,255,218,.35)}
+@media(min-width:1051px){
+ .species-card:nth-child(1 of .species-card:not([hidden])){grid-column:span 5}
+ .species-card:nth-child(2 of .species-card:not([hidden])){grid-column:span 7}
+ .species-card:nth-child(1 of .species-card:not([hidden])) .species-photo{aspect-ratio:4/5}
+ .species-card:nth-child(2 of .species-card:not([hidden])) .species-photo{aspect-ratio:5/4}
+}
+.species-card[data-species-id="leopard"] .species-photo{aspect-ratio:4/5!important;max-width:576px;width:100%;margin-inline:auto}
+.species-card[data-species-id="leopard"] .species-photo img{object-fit:cover;object-position:center 42%}
+@media(max-width:520px){
+ .species-card[data-species-id="leopard"] .species-photo{aspect-ratio:4/5!important;max-width:420px}
+}
+
+.filter-button[aria-pressed=true]:hover{background:#006b48;color:#fff;border-color:#006b48}
+
+/* WCAG 2.2: interactive control outlines remain distinct from the paper. */
+.search-field input,.filter-button:not([aria-pressed=true]){border-color:#637f73}
+.filter-button:last-child{border-right-color:#637f73}
+
+/* Expedition edition: practical ways to explore and test knowledge. */
+.biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(132px,.8fr) minmax(140px,1fr) minmax(100px,auto)}
+.biome-number{color:#006443;font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.biome-card:hover .biome-number{text-decoration-thickness:2px;color:#003d2e}
+.biome-card:focus-visible{outline-offset:3px}
+.species-card{position:relative;cursor:pointer;isolation:isolate}
+.species-button::after{content:"";position:absolute;inset:0;z-index:2}
+.species-card:focus-within{outline:2px solid #007853;outline-offset:5px}
+.species-card:hover .species-button{background:#e5f1e9;color:#003d2e;border-color:#003d2e}
+.species-card:hover .species-name{color:#006443}
+.species-card:focus-within .species-name{color:#006443}
+.species-name,.species-button{transition:color 150ms var(--ease),background-color 150ms var(--ease)}
+.species-teaser{font-size:15px;line-height:1.55;color:#183d2d;margin-top:12px;padding:12px 0 0;border-top:1px solid #b8c8c0}
+.species-teaser strong{font-weight:700}
+.species-card .species-actions{position:static}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>.species-teaser{grid-column:1}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>.species-actions{grid-row:1/6}
+.profile-navigation{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0;margin-top:24px;border-top:1px solid var(--line)}
+.profile-prev,.profile-next,.quiz-next,.quiz-restart{min-height:44px;background:var(--paper);color:#006443;border:1px solid #637f73;padding:9px 14px;font-weight:700;font-size:14px;border-radius:0}
+.profile-prev:hover,.profile-next:hover,.quiz-next:hover,.quiz-restart:hover{background:#e2efe9;color:#003d2e;border-color:#006443}
+.profile-position{font:400 12px/1.5 var(--mono);color:var(--muted)}
+button:disabled{cursor:default;color:#53675d;background:#e2e8e4;border-color:#a1b7ad}
+.engagement{width:min(100%,var(--frame));padding-inline:var(--gutter);margin-inline:auto;padding-block:0 clamp(56px,6vw,88px)}
+.quiz-panel{min-width:0}
+.quiz-panel h3{font:400 clamp(24px,2.4vw,34px)/1.22 var(--serif);letter-spacing:-.03em}
+.quiz-panel>p{font-size:15px;color:var(--muted);max-width:60ch;margin-block:12px}
+.quiz-panel{background:#e8f0ed;padding:clamp(18px,2.5vw,32px);border-top:3px solid #007c51}
+.quiz-panel .quiz-progress,.quiz-progress{font:400 12px/1.5 var(--mono);color:#006443;margin:8px 0 12px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:18px}
+.quiz-option{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:8px;background:#f8faf9;border:1px solid #819e91;border-radius:0;text-align:left;font-size:14px;font-weight:700;line-height:1.4;min-height:44px;min-width:0;overflow-wrap:anywhere}
+.quiz-option img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#dfe9e3}
+.quiz-option span{padding:0 2px 6px}
+.quiz-option:hover:not(:disabled):not([aria-disabled=true]){background:#d9ede2;border-color:#006443}
+.quiz-option[aria-pressed=true],.quiz-option.is-selected{outline:2px solid #007853;outline-offset:1px;background:#d9ede2}
+.quiz-option.is-correct,.quiz-option[data-result=correct]{border-color:#006443;background:#dcefe5;color:#11452f}
+.quiz-option.is-incorrect,.quiz-option[data-result=incorrect]{border-color:#6b4353;background:#f2e8ed;color:#6b4353}
+.quiz-feedback{min-height:24px;color:#243f33;font-size:15px;line-height:1.5;margin:12px 0}
+.quiz-next,.quiz-restart{background:#006b48;color:#fff;border-color:#006b48}
+.quiz-next:hover:not(:disabled),.quiz-restart:hover:not(:disabled){background:#004d37;color:#fff;border-color:#004d37}
+.source-disclosure{border-block:1px solid #637f73}
+.source-disclosure summary{display:list-item;padding:18px 4px;cursor:pointer;font-weight:700;color:#006443;min-height:44px}
+.source-disclosure summary:hover{background:#e8f0ed;color:#003d2e}
+.source-disclosure[open] summary{border-bottom:1px solid var(--line)}
+.source-disclosure .source-list{padding-block:12px 20px}
+@media(max-width:1050px){
+ .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(124px,.8fr) minmax(0,1fr) minmax(94px,auto)}
+}
+@media(max-width:760px){
+ .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(100px,.75fr) minmax(0,1fr) minmax(86px,auto)}
+ .species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>.species-actions{grid-row:auto}
+}
+@media(max-width:520px){
+ .biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){grid-template-columns:minmax(0,1fr) 88px}
+ .profile-navigation{gap:8px}
+ .profile-prev,.profile-next{font-size:12px;padding:8px 9px}
+ .quiz-panel{padding:18px 14px}
+ .quiz-options{gap:8px}
+ .quiz-option{padding:6px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .species-name,.species-button,.quiz-option{transition:none!important}
+}
+.profile-prev:disabled,.profile-next:disabled,.quiz-next:disabled,.quiz-restart:disabled{background:#e2e8e4;color:#53675d;border-color:#a1b7ad}
+.quiz-option:disabled{opacity:1;cursor:default}
+.quiz-option:disabled:not(.is-correct):not(.is-incorrect):not([data-result]){background:#f8faf9;border-color:#819e91;color:var(--ink)}
+.quiz-option:focus-visible,.source-disclosure summary:focus-visible{outline:3px solid #007853;outline-offset:3px}
+/* Align added header, hero actions and question states to actual markup. */
+.hero-heading{max-width:none;font-size:clamp(38px,4.5vw,66px);line-height:1.13}
+.hero-heading em{overflow-wrap:normal}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.hero .hero-actions .primary-button{margin-top:0}
+.secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 0;color:#006443;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.secondary-button:hover{color:#003d2e;text-decoration-thickness:2px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#quiz-question,#quiz-result-title{font:400 clamp(18px,2.1vw,25px)/1.35 var(--serif);margin:12px 0}
+.quiz-intro,.quiz-result p{font-size:15px;color:var(--muted);margin:10px 0}
+#quiz-score{font:400 28px/1.4 var(--serif);color:#006443}
+.quiz-result .quiz-restart{margin-top:12px}
+.quiz-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quiz-option{font-size:13px}
+.profile-navigation{margin:0 0 20px;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--line)}
+@media(max-width:1050px){
+ .hero-heading{font-size:clamp(36px,4.8vw,52px)}
+}
+@media(max-width:760px){
+ .hero-heading{font-size:clamp(34px,7vw,54px);max-width:16ch}
+ .header-inner{flex-wrap:wrap;padding-block:14px;min-height:0;gap:8px}
+ .nav{gap:20px;flex-wrap:wrap}
+}
+@media(max-width:520px){
+ .header-inner{flex-direction:column;align-items:flex-start;gap:4px}
+ .nav{justify-content:space-between;width:100%;gap:8px}
+ .nav a{font-size:13px;min-height:40px}
+ .hero-heading{font-size:clamp(30px,8.5vw,42px)}
+ .hero-actions{gap:10px 16px}
+ .quiz-options{grid-template-columns:1fr}
+ .quiz-option{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:12px;padding:6px}
+ .quiz-option img{aspect-ratio:3/2}
+ .quiz-option span{padding:0 4px 0 0}
+ .profile-position{order:-1;flex-basis:100%}
+}
+
+/* New high-resolution landscape photograph: keep the full animal in frame. */
+@media(min-width:1051px){
+ .species-card:nth-child(1 of .species-card:not([hidden])){grid-column:span 7}
+ .species-card:nth-child(2 of .species-card:not([hidden])){grid-column:span 5}
+ .species-card:nth-child(1 of .species-card:not([hidden])) .species-photo{aspect-ratio:16/9}
+ .species-card:nth-child(2 of .species-card:not([hidden])) .species-photo{aspect-ratio:5/4}
+}
+.species-card[data-species-id="leopard"] .species-photo{aspect-ratio:16/9!important;max-width:none;width:100%;margin-inline:0}
+.species-card[data-species-id="leopard"] .species-photo img{object-fit:cover;object-position:center}
+
+.quiz-option[data-result=incorrect]{outline-color:#6b4353;background:#f2e8ed!important;border-color:#6b4353!important;color:#6b4353}
+.quiz-option[data-result=correct]{background:#dcefe5!important;border-color:#006443!important;color:#11452f}
+.quiz-outcome{font-size:.75rem;line-height:1.35;font-weight:700;display:block;margin-top:auto;padding:2px;color:inherit}
+.quiz-option .photo-exception{display:block;font-size:.75rem;line-height:1.35}
+@media(max-width:520px){.quiz-option .quiz-outcome,.quiz-option .photo-exception{grid-column:2}}
+
+
+@media(max-width:520px){.nav a{min-height:44px}}
+
+/* Multipage field journal: navigation, article reading and specimen index. */
+.header-inner{min-height:84px;gap:24px}
+.nav{gap:clamp(12px,2.1vw,30px);justify-content:flex-end;align-items:center}
+.nav a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;line-height:1.35;padding:9px 0}
+.nav a[aria-current=page]{color:#006443}
+.nav a[aria-current=page]::after{transform:scaleX(1);height:2px;background:#006443}
+.breadcrumbs{width:min(100%,var(--frame));padding:20px var(--gutter) 0;margin-inline:auto;display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font:400 12px/1.6 var(--mono)}
+.breadcrumbs ol,.breadcrumbs ul{display:flex;gap:6px 12px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.breadcrumbs li+li::before{content:"/";margin-inline-end:12px;color:#577268}
+.breadcrumbs a{color:#006443}
+.page-intro{width:min(100%,var(--frame));margin-inline:auto;padding:32px var(--gutter) 36px}
+.page-intro h1{font:400 clamp(38px,5.1vw,72px)/1.08 var(--serif);letter-spacing:-.04em;max-width:22ch;overflow-wrap:anywhere}
+.page-intro .section-copy,.page-intro>p{font-size:clamp(16px,1.4vw,20px);line-height:1.55;max-width:60ch;margin-top:18px;color:var(--muted)}
+main>.page-intro{border-bottom:1px solid var(--line);margin-bottom:40px}
+.home-preview{width:min(100%,var(--frame));margin-inline:auto;padding:clamp(48px,6vw,80px) var(--gutter)}
+.home-preview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.preview-card{grid-column:span 4;min-width:0;display:grid;align-content:start;gap:12px;text-align:left;color:var(--ink);border-top:1px solid #637f73;padding:20px 0 24px;text-decoration:none}
+.preview-card:first-child{grid-column:span 6}
+.preview-card:nth-child(2){grid-column:span 6}
+.preview-card h2,.preview-card h3{font:400 clamp(22px,2.8vw,38px)/1.2 var(--serif);letter-spacing:-.035em;color:var(--ink);margin:0}
+.preview-card h2 a,.preview-card h3 a{color:inherit;text-decoration:none}
+.preview-card p{color:var(--muted);font-size:15px;line-height:1.55;max-width:52ch;margin:0}
+.preview-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#e4ede8}
+.preview-card:first-child img,.preview-card:nth-child(2) img{aspect-ratio:16/10}
+.preview-card:hover h2,.preview-card:hover h3{color:#006443}
+.preview-card:hover h2 a,.preview-card:hover h3 a{color:#006443;text-decoration:underline}
+.preview-card>a,.preview-card .preview-link{color:#006443;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.preview-card .photo-credit{color:#445b51;font-size:12px}
+.article-layout{width:min(100%,var(--frame));margin-inline:auto;padding:0 var(--gutter) clamp(56px,6vw,88px);display:grid;grid-template-columns:minmax(180px,.32fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:start}
+.article-toc{position:sticky;top:24px;min-width:0;border-top:2px solid #007c51;padding:20px 0 24px}
+.article-toc h2,.article-toc h3{font-family:var(--sans);font-size:16px;font-weight:700;margin-bottom:12px}
+.article-toc ul,.article-toc ol{list-style:none;margin:0;padding:0}
+.article-toc a{display:block;color:#37574a;text-decoration:none;padding:10px 0;min-height:44px;font-size:14px;line-height:1.45;border-bottom:1px solid var(--line)}
+.article-toc a:hover,.article-toc a:focus-visible{color:#006443;text-decoration:underline}
+.gecko-article{min-width:0;max-width:900px}
+.article-layout .gecko-article{width:100%;padding:0;margin:0}
+main>.gecko-article{width:min(100%,960px);margin-inline:auto;padding:0 var(--gutter) 64px}
+.gecko-article>p,.article-section>p{font-size:17px;line-height:1.7;color:#294437;max-width:72ch;margin:14px 0}
+.gecko-article h2,.article-section h2{font:400 clamp(28px,3.8vw,48px)/1.16 var(--serif);letter-spacing:-.035em;margin:0 0 16px}
+.gecko-article h3,.article-section h3{font:700 clamp(17px,2vw,24px)/1.35 var(--sans);margin-top:24px;color:var(--ink)}
+.article-section{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.article-section:first-child{padding-top:0;border-top:0}
+.article-section ul,.article-section ol{font-size:16px;line-height:1.6;color:#294437;padding-left:22px;max-width:70ch}
+.article-section li+li{margin-top:8px}
+.article-section figure{margin-block:24px}
+.article-section figure img{width:100%;max-height:520px;object-fit:cover}
+.article-section figcaption{font-size:13px;color:#445b51;margin-top:8px;line-height:1.55}
+.article-fact,.article-summary{background:#e8f0ed;padding:20px 24px;border:1px solid #a1c9b3;margin:24px 0}
+.article-fact p,.article-summary p{margin:8px 0;font-size:16px;line-height:1.6;color:#294437}
+.article-fact h3,.article-summary h2,.article-summary h3{margin-top:0}
+.article-fact a,.article-summary a,.article-section a,.related-links a{color:#006443}
+.related-links{padding:20px 0;border-top:1px solid var(--line)}
+.related-links a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px;font-size:15px;font-weight:700}
+.group-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.group-button{min-height:44px;padding:8px 16px;border:1px solid #637f73;background:#f8faf9;color:#294437;font-weight:700;font-size:14px;border-radius:0}
+.group-button[aria-pressed=true]{color:white;background:#006b48;border-color:#006b48}
+.group-button:hover:not([aria-pressed=true]){background:#e2efe9;color:#003d2e;border-color:#006443}
+/* The expanded specimen catalogue is a plate sequence instead of 7 long rows. */
+.species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:span 4;display:flex;gap:0;align-items:stretch;padding-bottom:16px}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-photo{aspect-ratio:4/3;margin-bottom:14px}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.species-card:nth-child(n+6 of .species-card:not([hidden])) .species-meta>.species-actions{margin-top:auto;align-self:start}
+@media(min-width:1051px){
+ .species-card:nth-child(n+9 of .species-card:not([hidden])){grid-column:span 3}
+ .species-card:nth-child(n+9 of .species-card:not([hidden])) .species-name{font-size:clamp(21px,1.95vw,28px)}
+ .species-card:nth-child(n+9 of .species-card:not([hidden])) .species-teaser{font-size:14px}
+ .gecko-grid .species-card:nth-child(n+9 of .species-card:not([hidden])){grid-column:span 4}
+}
+@media(max-width:1050px){
+ .species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:span 1}
+ .species-card:nth-child(n+6 of .species-card:not([hidden])) .species-photo{aspect-ratio:3/2}
+ .nav{gap:clamp(10px,1.4vw,18px)}
+ .nav a{font-size:13px}
+}
+@media(max-width:820px){
+ .header-inner{flex-wrap:wrap;gap:14px;min-height:0;padding-block:16px 10px}
+ .nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 20px}
+ .article-layout{grid-template-columns:1fr;gap:28px}
+ .article-toc{position:static;padding-bottom:0}
+ .article-toc ul,.article-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ .article-toc a{font-size:14px}
+ .home-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .preview-card,.preview-card:first-child,.preview-card:nth-child(2){grid-column:span 1}
+ .preview-card img,.preview-card:first-child img,.preview-card:nth-child(2) img{aspect-ratio:3/2}
+}
+@media(max-width:520px){
+ .header-inner{flex-direction:column;align-items:flex-start;gap:6px;padding-block:14px 8px}
+ .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;width:100%;justify-content:initial}
+ .nav a{font-size:13px;white-space:normal;overflow-wrap:anywhere;min-height:44px;justify-content:flex-start}
+ .nav a::after{bottom:6px}
+ .breadcrumbs{padding-top:16px;font-size:11px;gap:6px 8px}
+ .page-intro{padding-block:26px 28px}
+ .page-intro h1{font-size:clamp(32px,9vw,42px)}
+ main>.page-intro{margin-bottom:26px}
+ .home-preview-grid{grid-template-columns:1fr;gap:22px}
+ .preview-card{padding:16px 0}
+ .preview-card h2,.preview-card h3{font-size:26px}
+ .article-layout{gap:24px}
+ .article-toc ol,.article-toc ul{grid-template-columns:1fr;gap:0}
+ .article-section{padding:24px 0}
+ .gecko-article>p,.article-section>p{font-size:16px;line-height:1.65}
+ .article-section h2,.gecko-article h2{font-size:28px}
+ .article-fact,.article-summary{padding:16px}
+ .group-bar{gap:6px}
+ .group-button{font-size:13px;padding:8px 12px}
+ .species-card:nth-child(n+6 of .species-card:not([hidden])){grid-column:1}
+}
+/* Match the final semantic page structure; keep article photographs separate. */
+.breadcrumbs+.atlas,.breadcrumbs+.engagement,.breadcrumbs+.sources{padding-top:28px}
+.section-head h1{font:400 clamp(36px,4.7vw,68px)/1.08 var(--serif);letter-spacing:-.04em;margin:0}
+.page-intro .primary-button{margin-top:20px}
+.preview-image{background:#e4ede8;min-width:0}
+.preview-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.preview-card:first-child .preview-image img{aspect-ratio:16/10}
+.article-hero-photo{width:min(100%,var(--frame));padding-inline:var(--gutter);margin:0 auto 36px}
+.article-hero-photo img{width:100%;max-height:520px;aspect-ratio:16/7;object-fit:cover;object-position:center;background:#e4ede8}
+.article-hero-photo figcaption{font-size:13px;color:#445b51;margin-top:8px;line-height:1.55}
+.gecko-article>p.article-summary{max-width:none;padding:20px 24px}
+@media(min-width:1051px){
+ .preview-card:first-child{grid-column:span 6}
+ .preview-card:nth-child(2),.preview-card:nth-child(3){grid-column:span 3}
+ .preview-card:nth-child(2) img,.preview-card:nth-child(3) img{aspect-ratio:4/3}
+ .preview-card:nth-child(2) h3,.preview-card:nth-child(3) h3{font-size:clamp(22px,2.4vw,31px)}
+}
+@media(min-width:821px) and (max-width:1050px){
+ .preview-card,.preview-card:first-child,.preview-card:nth-child(2){grid-column:span 4}
+ .preview-card img,.preview-card:first-child img,.preview-card:nth-child(2) img{aspect-ratio:4/3}
+}
+@media(min-width:521px) and (max-width:820px){
+ .preview-card:first-child{grid-column:1/-1}
+ .preview-card:first-child .preview-image img{aspect-ratio:16/7}
+}
+@media(max-width:520px){
+ .nav a:nth-child(4){grid-column:span 2}
+ .nav a:nth-child(5){grid-column:span 1}
+ .section-head h1{font-size:clamp(32px,9vw,42px)}
+ .article-hero-photo{margin-bottom:24px}
+ .article-hero-photo img{aspect-ratio:4/3}
+ .preview-image img,.preview-card:first-child .preview-image img{aspect-ratio:3/2}
+}
+
+/* Finish the real multipage controls. */
+.search-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 22px}.search-status .result-count{margin:0}.clear-search{appearance:none;min-height:44px;font:700 .875rem/1.35 var(--sans);color:#006443;background:transparent;border:0;border-bottom:1px solid #637f73;padding:8px 0;cursor:pointer}.clear-search:hover{color:#003d2e;background:#e8f0ed}.clear-search:focus-visible{outline:2px solid #007853;outline-offset:3px}.biome-grid a.biome-card{text-decoration:none}.biome-grid a.biome-card .biome-number{text-decoration:underline;text-underline-offset:3px}
+
+/* Authorial edition: a natural-history periodical, not a marketing dashboard. */
+:root{
+ --serif:"Read Cormorant",Georgia,serif;
+ --sans:"Cheshuya Text","Arial",sans-serif;
+ --mono:var(--sans);
+ --paper:#fafcfb;
+ --paper-soft:#eaf1ee;
+ --ink:#14231f;
+ --muted:#415850;
+ --forest:#003d2e;
+ --forest-dark:#09261e;
+ --accent:#006b48;
+ --line:#b8c8c0;
+}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;font-synthesis:none;background:var(--paper)}
+:focus-visible{outline:3px solid #006b48;outline-offset:4px}
+.brand{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:-.04em;gap:8px;line-height:.95}
+.brand::before{content:none;display:none}
+.brand span{font:400 12px/1.2 var(--sans);letter-spacing:0;text-transform:none;max-width:96px;margin-left:4px}
+.header-inner{min-height:76px}
+.nav a{font-size:15px;letter-spacing:.005em;font-weight:700}
+.nav a[aria-current=page]{color:#006443}
+.site-header{border-bottom:1px solid #8da99c;background:#fafcfb}
+.cover{width:min(100%,var(--frame));padding:0 var(--gutter);margin-inline:auto}
+.cover-masthead{display:grid;grid-template-columns:1fr minmax(0,.35fr);gap:24px;align-items:end;padding-block:22px;border-bottom:1px solid #8da99c}
+.cover-masthead h1{font:700 clamp(80px,11vw,168px)/.76 var(--serif);letter-spacing:-.048em;margin:0;color:#173c2c}
+.cover-edition{font-size:17px;font-weight:700;color:#415850;justify-self:end;text-align:right;padding-bottom:6px;max-width:18ch}
+.cover-visual{margin:18px 0 0;min-width:0}
+.cover-image{background:#10241d;aspect-ratio:2.06;min-height:0;overflow:hidden}
+.cover-image img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block}
+.cover-image .photo-fallback{color:#eaf1ee}
+.cover-caption{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:12px 0;border-bottom:1px solid #a4b9ae}
+.cover-caption .hero-index,.cover-caption strong{font:700 clamp(17px,1.9vw,24px)/1.2 var(--serif);color:var(--ink)}
+.cover-caption .photo-credit{color:#415850;font-size:14px;max-width:68ch;text-align:right}
+.cover-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(20px,5vw,70px);padding:36px 0 48px;border-bottom:1px solid #8da99c}
+.cover-story h2{font:700 clamp(36px,4.4vw,66px)/.99 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.cover-story h2 em{font-weight:400;font-style:italic;color:#006443}
+.cover-story p{font-size:18px;line-height:1.55;color:#294437;max-width:62ch}
+.cover-story .primary-button{align-self:start;justify-self:start;margin-top:12px}
+.primary-button{font-size:16px;background:#006b48;color:white;border:1px solid #006b48;min-height:48px;border-radius:0;padding:10px 20px}
+.primary-button:hover{background:#003d2e;border-color:#003d2e;color:white}
+.secondary-button{font-size:16px;color:#006443}
+.home-index{width:min(100%,var(--frame));padding:48px var(--gutter) 64px;margin-inline:auto}
+.home-index .section-head h2{max-width:24ch}
+.home-index-grid,.index-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,5vw,72px);align-items:start}
+.index-feature{min-width:0;display:grid;align-content:start;gap:10px}
+.index-feature img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e4ede8}
+.index-feature h3{font:700 clamp(32px,3.8vw,52px)/1.02 var(--serif);letter-spacing:-.025em}
+.index-feature p{font-size:17px;color:#415850;line-height:1.55}
+.index-feature .photo-credit{font-size:13px}
+.index-list{border-top:1px solid #8da99c;display:grid;grid-template-columns:1fr;gap:0;min-width:0}
+.index-list a,.index-item{padding:24px 0;border-bottom:1px solid #8da99c;display:block;text-decoration:none}
+.index-list h3,.index-item h3{font:700 clamp(28px,3vw,42px)/1.08 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.index-list p,.index-item p{font:400 16px/1.5 var(--sans);color:var(--muted);max-width:43ch;margin-top:7px}
+.index-list a:hover h3,.index-item a:hover{color:#006443}
+.index-list a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.section-head h1,.page-intro h1{font:700 clamp(40px,5.1vw,76px)/1.02 var(--serif);letter-spacing:-.03em}
+.section-head h2{font:700 clamp(34px,4vw,58px)/1.06 var(--serif);letter-spacing:-.027em}
+.section-copy,.page-intro .section-copy{font-size:17px;line-height:1.55;color:var(--muted)}
+.biomes{padding-block:58px}
+.biomes .section-head::after{display:none}
+.biome-name{font:700 clamp(24px,2.4vw,32px)/1.1 var(--serif);letter-spacing:-.015em}
+.biome-number{font:700 14px/1.35 var(--sans);text-decoration:underline;color:#006443}
+.biome-card>span:nth-child(2){font-size:16px}
+.biome-card,.biome-card:nth-child(2),.biome-card:nth-child(3){min-height:104px}
+.breadcrumbs{font:400 14px/1.5 var(--sans)}
+.page-intro .section-copy{max-width:70ch}
+.species-name{font:700 clamp(26px,3vw,40px)/1.08 var(--serif);letter-spacing:-.025em}
+.species-latin{font:400 italic 20px/1.15 var(--serif);color:#365549}
+.species-habitat{text-transform:none;letter-spacing:.01em;font:700 14px/1.4 var(--sans);color:#006443}
+.species-description{font-size:16px;line-height:1.5}
+.species-teaser{font-size:16px;line-height:1.5}
+.species-button{font-size:15px}
+.result-count,.search-field label,.profile-position,.quiz-progress{font:400 14px/1.5 var(--sans);color:#415850}
+.photo-credit{font:400 14px/1.45 var(--sans)}
+.profile-content h2{font:700 clamp(32px,4vw,52px)/1.06 var(--serif);letter-spacing:-.025em}
+.profile-content h3{font-size:18px;line-height:1.3}
+.profile-content .species-description{font-size:17px;line-height:1.55}
+.profile-fact{font-size:16px;line-height:1.5}
+.gecko-article{max-width:76ch}
+.gecko-article>p,.article-section>p,.article-section li{font-size:19px;line-height:1.65;max-width:70ch}
+.gecko-article h2,.article-section h2{font:700 clamp(32px,4vw,52px)/1.05 var(--serif);letter-spacing:-.025em}
+.gecko-article h3,.article-section h3{font-size:22px;line-height:1.3}
+.article-toc a{font-size:16px}
+.article-section figcaption,.article-hero-photo figcaption{font-size:14px}
+.article-fact,.article-summary{padding:18px 22px;background:#edf3f0}
+.quiz-panel h3,.preview-card h3{font:700 clamp(28px,3vw,40px)/1.12 var(--serif);letter-spacing:-.025em}
+.quiz-panel{border-top:1px solid #8da99c;background:#edf3f0}
+.quiz-option{font-size:15px}
+#quiz-question,#quiz-result-title{font:700 clamp(24px,2.7vw,34px)/1.12 var(--serif)}
+.quiz-option span{font-family:var(--sans)}
+.source-item h3{font:700 27px/1.15 var(--serif)}
+.source-item ul,#profile-sources{font-size:16px}
+.photo-exception{font-size:14px}
+.site-footer{background:#0b3226}
+.footer-inner .brand{color:#eaf1ec}
+.footer-inner p,.footer-inner>a:last-child{font-size:15px}
+@media(min-width:1051px){
+ .species-card:nth-child(n+9 of .species-card:not([hidden])) .species-name{font-size:30px}
+ .species-card:nth-child(n+9 of .species-card:not([hidden])) .species-teaser{font-size:15px}
+}
+@media(max-width:820px){
+ .header-inner{padding-block:12px;min-height:0}
+ .cover-masthead h1{font-size:clamp(72px,13vw,120px)}
+ .cover-story{gap:20px}
+ .home-index-grid,.index-layout{grid-template-columns:1fr;gap:28px}
+ .cover-image{aspect-ratio:16/10}
+ .gecko-article>p,.article-section>p,.article-section li{font-size:18px}
+}
+@media(max-width:520px){
+ .brand{font-size:27px}
+ .nav a{font-size:14px;min-height:44px}
+ .cover-masthead{grid-template-columns:1fr;gap:10px;padding-block:18px}
+ .cover-masthead h1{font-size:clamp(62px,17vw,86px)}
+ .cover-edition{justify-self:start;text-align:left;max-width:none;font-size:15px;padding:0}
+ .cover-visual{margin-top:12px}
+ .cover-image{aspect-ratio:4/3}
+ .cover-caption{display:grid;gap:6px;padding:10px 0}
+ .cover-caption .photo-credit{text-align:left;font-size:13px}
+ .cover-story{display:grid;grid-template-columns:1fr;gap:14px;padding-block:24px 32px}
+ .cover-story h2{font-size:38px}
+ .cover-story p{font-size:17px}
+ .home-index{padding-block:34px}
+ .section-head h1,.page-intro h1{font-size:clamp(34px,10vw,45px);line-height:1.08}
+ .section-head h2{font-size:38px}
+ .biomes{padding-block:40px}
+ .biome-name{font-size:25px}
+ .biome-card>span:nth-child(2){font-size:15px}
+ .biome-number{font-size:13px}
+ .species-name{font-size:33px}
+ .species-latin{font-size:18px}
+ .group-button,.filter-button{font-size:14px}
+ .gecko-article h2,.article-section h2{font-size:36px}
+ .gecko-article>p,.article-section>p,.article-section li{font-size:17px;line-height:1.65}
+ .quiz-option{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Final structure match, including the understated species imprint. */
+.site-header .brand::before{content:"";display:block;width:24px;height:24px;flex:none;clip-path:none;background:no-repeat center/contain url("favicon.svg")}
+.cover-masthead h1{line-height:.84}
+.cover-species{font:700 clamp(19px,2.1vw,27px)/1.15 var(--serif);color:var(--ink)}
+.cover-story>div{display:block}
+.cover-story>div .primary-button{margin-top:16px}
+.index-feature .preview-image img{aspect-ratio:16/10}
+.index-feature-copy h3{margin-top:8px}
+.index-feature-copy p{margin-block:8px}
+.index-item h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.index-item h3 a:hover{color:#006443;text-decoration-thickness:2px}
+.index-list article.index-item{padding:22px 0}
+.index-list article.index-item a{display:inline;padding:0;border:0}
+main:has(.cover) .biome-card,main:has(.cover) .biome-card:nth-child(2),main:has(.cover) .biome-card:nth-child(3){grid-template-columns:minmax(0,1fr) minmax(100px,.4fr);gap:16px;min-height:78px;text-decoration:none}
+main:has(.cover) .biome-card .biome-number{font:700 14px/1.35 var(--sans);text-align:right;padding:0;justify-self:end}
+main:has(.cover) .biome-card:hover .biome-name{color:#006443}
+@media(max-width:520px){
+ .site-header .brand::before{width:20px;height:20px}
+ .cover-story>div .primary-button{margin-top:12px}
+ main:has(.cover) .biome-card,main:has(.cover) .biome-card:nth-child(2),main:has(.cover) .biome-card:nth-child(3){grid-template-columns:minmax(0,1fr) minmax(84px,.42fr);gap:12px}
+ main:has(.cover) .biome-card .biome-number{grid-row:1;grid-column:2;align-self:center}
+}
+
+/* Keep the long serif descender clear of the masthead rule. */
+.cover-masthead{padding-bottom:32px}.cover-masthead h1{letter-spacing:-.03em;line-height:.86}.cover-edition a{display:block;color:#006443;font-weight:700;font-size:15px;text-underline-offset:3px;margin-top:8px}.cover-edition a:focus-visible{outline-offset:3px}@media(max-width:520px){.cover-masthead{padding-bottom:22px}.cover-edition a{display:inline-block;min-height:44px;padding-block:10px;margin-top:0}}
+
+/* A dedicated quiz page: full-width choices within a comfortable reading measure. */
+.engagement{max-width:980px}
+.engagement .section-head{display:block}
+.quiz-panel{width:100%;margin-inline:auto}
+
+/* Field folio: Unslop + Impeccable, editorial refinement.
+   A photograph is the rich surface; the supporting text stays quiet. */
+:root {
+  --frame: 1320px;
+  --gutter: clamp(20px,4vw,48px);
+  --paper: #fcfdfc;
+  --paper-soft: #edf2ef;
+  --ink: #14231f;
+  --muted: #43564e;
+  --line: #b7c5be;
+  --accent: #006443;
+  --fast: 150ms;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+body{background:var(--paper);font-size:17px}
+::selection{background:#d0e7dc;color:#0b3226}
+input{caret-color:var(--accent)}
+.site-header{background:var(--paper);border-color:var(--line)}
+.header-inner{min-height:72px}
+.nav a{font-size:16px;font-weight:400;letter-spacing:0}
+.nav a[aria-current="page"]{font-weight:700}
+.nav a::after{height:1px}
+.breadcrumbs{padding-top:16px;color:var(--muted)}
+.breadcrumbs+.atlas,.breadcrumbs+.sources,.breadcrumbs+.engagement{padding-top:20px}
+.section-head{padding-bottom:16px;margin-bottom:20px}
+.section-head h1,.page-intro h1{font-size:clamp(38px,4.6vw,64px);letter-spacing:-.025em}
+.section-head h2{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.022em}
+.cover-masthead{padding:24px 0 20px;align-items:end;grid-template-columns:1fr minmax(0,320px)}
+.cover-masthead h1{font-size:clamp(72px,8.5vw,112px);line-height:.98;letter-spacing:-.035em}
+.cover-edition{max-width:none;padding-bottom:0;font-size:17px;font-weight:400;color:var(--muted)}
+.cover-edition p{font-size:20px;color:var(--ink)}
+.cover-edition a{font-size:16px}
+.cover-spread{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:24px 0 32px;border-bottom:1px solid var(--line)}
+.cover-visual{margin:0}
+.cover-image{aspect-ratio:1.55}
+.cover-image img{object-position:center}
+.cover-caption{border-bottom:0;padding:12px 0 0;display:grid;gap:4px}
+.cover-species{font-size:22px;font-weight:400;line-height:1.2}
+.cover-caption .photo-credit{font-size:14px;text-align:left}
+.cover-story{display:block;position:relative;padding:16px 0 0;border:0}
+.cover-story h2{font-size:clamp(40px,4.2vw,58px);font-weight:400;line-height:1.04;letter-spacing:-.022em;max-width:none;text-wrap:normal}
+.cover-story p{font-size:19px;line-height:1.55;margin-top:24px;max-width:32ch}
+.story-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:16px;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.story-link:hover{text-decoration-thickness:2px;color:var(--forest)}
+.home-index{padding-block:40px 48px}
+.home-index .section-head h2{max-width:none}
+.index-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px}
+.index-feature{gap:12px}
+.index-feature h3{font-weight:400;line-height:1.1}
+.index-feature .preview-image img{aspect-ratio:1.85;object-position:center}
+.index-list article.index-item{padding:20px 0}
+.index-item h3{font-weight:400;font-size:36px}
+.index-item h3 a{text-decoration:none}
+.index-item h3 a:hover{text-decoration:underline}
+.section-copy,.index-item p{font-size:17px}
+.biomes{padding-block:40px 56px}
+.biomes .section-head{padding-right:24px}
+.biome-name{font-weight:400}
+main:has(.cover) .biome-card,main:has(.cover) .biome-card:nth-child(2),main:has(.cover) .biome-card:nth-child(3){min-height:64px}
+.atlas .section-head{padding-bottom:16px}
+.atlas-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:end;gap:24px}
+.filter-stack{min-width:0;display:grid;gap:12px}
+.group-bar{margin:0;gap:20px;border-bottom:1px solid var(--line)}
+.group-button{font-size:16px;font-weight:400;padding:8px 0;min-height:44px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted)}
+.group-button[aria-pressed="true"],.group-button[aria-pressed="true"]:hover{background:transparent;color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.group-button:hover:not([aria-pressed="true"]){background:transparent;color:var(--accent)}
+.filter-bar{gap:6px;align-items:center}
+.filter-button,.filter-button:not([aria-pressed="true"]),.filter-button:last-child{border:1px solid transparent;background:transparent;color:var(--muted);font-size:15px;font-weight:400;padding:8px 12px;min-height:44px}
+.filter-button[aria-pressed="true"],.filter-button[aria-pressed="true"]:hover{background:#e8f1ec;border-color:#78998a;color:#064c35;font-weight:700}
+.filter-button:not([aria-pressed="true"]):hover{background:#edf2ef;color:var(--ink)}
+.search-field{gap:4px}
+.search-field label{font-size:15px;color:var(--muted)}
+.search-field input{padding:12px;border:1px solid #718a7e;font-size:16px;background:#fff}
+.search-status{margin:12px 0 20px}
+.result-count{font-size:15px;font-variant-numeric:tabular-nums}
+#species-grid,#gecko-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 32px}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]){
+  grid-column:auto;display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);
+  align-items:start;gap:16px;border:0;border-top:1px solid var(--line);padding:16px 0 0;min-width:0}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-photo{
+  width:100%;margin:0;max-width:none;aspect-ratio:4/3!important;min-width:0}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-meta{display:block;min-width:0;align-items:start}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-actions{padding-top:4px;margin:0}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-name{font-size:clamp(26px,2.4vw,34px);font-weight:400;line-height:1.08;letter-spacing:-.012em;margin-top:4px;overflow-wrap:break-word}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-teaser{font-size:16px;line-height:1.45;border:0;padding:0;margin-top:8px;color:var(--ink)}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-description{font-size:16px;line-height:1.4;margin-top:8px}
+:is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-latin{font-size:18px}
+.species-habitat{text-transform:none;color:var(--muted);font-weight:400;letter-spacing:0}
+.species-habitat::before{display:none}
+.species-button{font-size:15px;border-bottom:1px solid transparent;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.species-card:hover .species-button{background:transparent;color:var(--accent);text-decoration-thickness:2px;border-color:transparent}
+.species-card:hover .species-name{color:var(--accent)}
+:is(#species-grid,#gecko-grid) .species-card:nth-child(-n+2 of .species-card:not([hidden])){
+ display:flex;flex-direction:column;gap:12px;border-top:0;border-bottom:1px solid var(--line);padding:0 0 16px}
+:is(#species-grid,#gecko-grid) .species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-photo{aspect-ratio:16/9!important}
+:is(#species-grid,#gecko-grid) .species-card:nth-child(-n+2 of .species-card:not([hidden])) .species-name{font-size:clamp(30px,3.6vw,44px)}
+.article-opening{width:min(100%,var(--frame));padding:24px var(--gutter) 32px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:48px}
+.article-opening .page-intro{width:100%;padding:12px 0 0;margin:0}
+.article-opening .page-intro h1{font-size:clamp(44px,6vw,80px);font-weight:400}
+.article-opening .page-intro .section-copy{font-size:20px;line-height:1.55;margin-top:16px;max-width:36ch}
+.article-opening .article-hero-photo{width:100%;padding:0;margin:0}
+.article-opening .article-hero-photo img{aspect-ratio:4/3;max-height:420px;object-position:center}
+.article-opening .article-hero-photo figcaption{font-size:14px;line-height:1.45}
+.article-layout{padding-top:24px;gap:clamp(28px,5vw,64px);border-top:1px solid var(--line)}
+.article-toc{border-top:0;padding-top:0}
+.article-toc h2{font-size:17px;color:var(--ink)}
+.article-toc a{font-size:16px;line-height:1.5;text-decoration:none}
+.gecko-article h2,.article-section h2{font-weight:400;line-height:1.1}
+.article-section{padding:28px 0}
+.article-fact{background:none;border:0;border-block:1px solid var(--line);padding:12px 0;margin:24px 0}
+.article-fact p{font:400 25px/1.26 var(--serif);color:var(--forest);margin:0}
+.article-summary{background:var(--paper-soft);border:none}
+.related-links{padding:4px 0 12px;border-top:0}
+.related-links a{font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.quiz-panel{background:transparent;border:0;padding:0}
+.quiz-intro,.quiz-panel>p{font-size:17px}
+.quiz-panel .quiz-progress{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.quiz-options{gap:16px;margin:20px 0 24px}
+.quiz-option{background:var(--paper);border:1px solid #718a7e;padding:8px;gap:8px;font-size:16px}
+.quiz-option img{aspect-ratio:4/3}
+.quiz-option span{padding:4px}
+.source-item h3{font-weight:400;font-size:29px}
+.source-list{gap:0 48px}
+.source-disclosure summary{font-size:17px}
+.footer-inner .brand{font-size:28px}
+.site-footer a{font-size:16px}
+@media(max-width:900px){
+ .cover-spread{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+ .cover-story h2{font-size:clamp(36px,4.8vw,48px)}
+ .cover-story p{font-size:17px;margin-top:16px}
+ .atlas-toolbar{grid-template-columns:1fr;gap:16px}
+ .group-bar{gap:16px}
+ .article-opening{gap:24px}
+ .article-opening .page-intro .section-copy{font-size:18px}
+ :is(#species-grid,#gecko-grid) .species-card:not([hidden]){display:flex;flex-direction:column;gap:12px}
+ :is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-photo{aspect-ratio:4/3!important}
+}
+@media(max-width:620px){
+ .header-inner{padding-block:12px 4px;gap:8px;min-height:0}
+ .nav{display:flex;gap:0 16px;width:100%;justify-content:flex-start}
+ .nav a{font-size:15px;min-height:44px;white-space:nowrap}
+ .cover-masthead{grid-template-columns:1fr;gap:8px;padding:20px 0 16px}
+ .cover-masthead h1{font-size:clamp(64px,18vw,88px)}
+ .cover-edition{justify-self:start;text-align:left;font-size:16px}
+ .cover-edition a{display:inline-flex;align-items:center;margin-top:0;min-height:44px;padding:0}
+ .cover-edition p{font-size:18px}
+ .cover-spread{grid-template-columns:1fr;gap:16px;padding:16px 0 24px}
+ .cover-image{aspect-ratio:4/3}
+ .cover-caption{gap:4px;padding-top:8px}
+ .cover-species{font-size:20px}
+ .cover-story{padding:0}
+ .cover-story h2{font-size:clamp(36px,9vw,44px);max-width:none}
+ .cover-story p{font-size:18px;margin-top:12px;max-width:44ch}
+ .story-link{margin-top:4px}
+ .home-index{padding-block:32px 36px}
+ .home-index .section-head{display:block}
+ .home-index .section-copy{margin-top:8px}
+ .index-layout{grid-template-columns:1fr;gap:24px}
+ .index-item h3{font-size:32px}
+ .biomes{padding-block:32px 40px}
+ .biomes .section-head{padding-right:0}
+ .group-bar{gap:4px 16px}
+ .group-button{font-size:15px;min-height:44px}
+ .filter-bar{gap:4px}
+ .filter-button,.filter-button:not([aria-pressed="true"]),.filter-button:last-child{font-size:15px;padding:8px}
+ #species-grid,#gecko-grid{grid-template-columns:1fr;gap:24px}
+ :is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-photo{aspect-ratio:16/10!important}
+ :is(#species-grid,#gecko-grid) .species-card:not([hidden]) .species-name{font-size:32px}
+ .article-opening{grid-template-columns:1fr;gap:20px;padding-top:16px;padding-bottom:24px}
+ .article-opening .page-intro{padding:0}
+ .article-opening .page-intro h1{font-size:52px}
+ .article-layout{padding-top:20px;gap:24px}
+ .article-fact p{font-size:23px}
+ .quiz-options{grid-template-columns:1fr;gap:8px}
+ .quiz-option{display:grid;grid-template-columns:minmax(80px,32%) 1fr;align-items:center;font-size:16px;padding:8px}
+ .quiz-option img{aspect-ratio:3/2}
+ .quiz-option .quiz-outcome,.quiz-option .photo-exception{grid-column:2}
+ .source-list{grid-template-columns:1fr}
+}
+
+/* Keep the footer at the screen edge on short pages. */
+body{min-height:100svh;display:flex;flex-direction:column}
+body>main{flex:1;min-width:0}
+body>.site-header,body>.site-footer{flex:none}
+.cover-latin{font-weight:400;font-style:italic}
+
+/* Canopy edition — an original visual language for the field journal. */
+:root{
+ --canopy:#0c392b;
+ --canopy-deep:#092c22;
+ --canopy-text:#f2faf5;
+ --canopy-muted:#c6e0d0;
+ --canopy-line:#6b9581;
+ --canopy-hover:#18523e;
+ --fern-light:#dcece2;
+ --leaf-accent:#a9d8bd;
+}
+.site-header{background:var(--canopy);border-bottom-color:var(--canopy-deep)}
+.site-header .brand{color:var(--canopy-text)}
+.site-header .brand::before{outline:1px solid #6b9784;outline-offset:1px}
+.site-header .nav a,.site-header .nav a[aria-current="page"]{color:var(--canopy-text)}
+.site-header .nav a[aria-current="page"]::after,.site-header .nav a:hover::after{background:var(--leaf-accent)}
+.site-header a:focus-visible,.site-footer a:focus-visible{outline-color:var(--leaf-accent)}
+.site-header .nav a:hover{color:var(--leaf-accent)}
+.cover-masthead{position:relative;isolation:isolate}
+.cover-masthead::before{
+ content:"";position:absolute;inset:auto 29% 0 auto;width:clamp(116px,25vw,320px);height:96px;
+ background:url("decor-fern.svg") center right/contain no-repeat;opacity:.5;pointer-events:none;z-index:-1;
+}
+.cover-spread{gap:clamp(20px,3vw,40px);padding-top:20px}
+.cover-story{
+ background:var(--canopy);padding:28px 28px clamp(140px,14vw,200px);min-height:clamp(390px,35vw,510px);
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.cover-story::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0 0;height:clamp(120px,15vw,200px);
+ background:url("decor-canopy.svg") right bottom/contain no-repeat;
+}
+.cover-story h2{color:var(--canopy-text);font-size:clamp(38px,3.8vw,52px);line-height:1.04}
+.cover-story p{color:var(--canopy-muted);margin-top:20px}
+.cover-story .story-link{color:var(--canopy-text);margin-top:16px;text-decoration-color:var(--leaf-accent)}
+.cover-story .story-link:hover{color:var(--leaf-accent)}
+.cover-story .story-link:focus-visible{outline-color:var(--leaf-accent)}
+.cover-caption .cover-species{color:var(--canopy)}
+.home-index .section-head{position:relative}
+.home-index .section-head h2{color:var(--canopy)}
+.index-list{border-top:0;background:var(--fern-light);padding:4px 24px 12px}
+.index-list article.index-item{border-color:#9cbaa8;padding:22px 0}
+.index-list article.index-item:last-child{border-bottom:0}
+.index-item h3 a{color:var(--canopy);transition:color var(--fast) var(--ease)}
+.index-item h3 a:hover{color:#006443}
+main:has(.cover) .biomes{
+ background:var(--canopy);color:var(--canopy-text);width:min(calc(100% - 2*var(--gutter)),calc(var(--frame) - 2*var(--gutter)));
+ margin:0 auto 48px;padding:32px;position:relative;isolation:isolate;overflow:hidden;
+}
+main:has(.cover) .biomes::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;bottom:0;left:-42px;width:255px;height:120px;
+ background:url("decor-canopy.svg") left bottom/contain no-repeat;transform:scaleX(-1);opacity:.88;
+}
+main:has(.cover) .biomes .section-head{padding-bottom:80px}
+main:has(.cover) .biomes .section-head h2{color:var(--canopy-text)}
+main:has(.cover) .biomes .section-copy{color:var(--canopy-muted)}
+main:has(.cover) .biome-grid{border-top:1px solid var(--canopy-line)}
+main:has(.cover) .biome-card,main:has(.cover) .biome-card:nth-child(2),main:has(.cover) .biome-card:nth-child(3){
+ color:var(--canopy-text);background:transparent;border-color:var(--canopy-line);padding:16px 12px;min-height:72px;
+ transition:background-color var(--fast) var(--ease);box-shadow:none;
+}
+main:has(.cover) .biome-card .biome-name{color:var(--canopy-text)}
+main:has(.cover) .biome-card .biome-number{color:var(--leaf-accent)}
+main:has(.cover) .biome-card:hover{background:var(--canopy-hover);color:var(--canopy-text)}
+main:has(.cover) .biome-card:hover .biome-name,main:has(.cover) .biome-card:hover .biome-number{color:white}
+main:has(.cover) .biome-card:focus-visible{outline-color:var(--leaf-accent);outline-offset:-3px}
+#catalog>.section-head,.engagement>.section-head,#gecko-species>.section-head{
+ position:relative;isolation:isolate;
+}
+#catalog>.section-head::after,.engagement>.section-head::after,#gecko-species>.section-head::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;right:0;bottom:0;width:220px;height:106px;
+ background:url("decor-scales.svg") right bottom/contain no-repeat;opacity:.58;
+}
+.article-opening .page-intro{position:relative}
+.article-opening .page-intro::after{
+ content:"";display:block;width:min(100%,240px);height:132px;margin:12px 0 0;
+ background:url("decor-fern.svg") left bottom/contain no-repeat;
+}
+.article-fact{background:#edf5ef;border:none;padding:16px 20px}
+.article-fact p{color:var(--canopy)}
+.site-footer{background:var(--canopy-deep);position:relative;isolation:isolate}
+.site-footer::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 auto 0 50%;width:250px;transform:translateX(-50%);
+ background:url("decor-canopy.svg") center bottom/contain no-repeat;opacity:.75;
+}
+@media(min-width:761px){
+ #catalog>.section-head,#gecko-species>.section-head,.engagement>.section-head{padding-right:230px}
+}
+@media(max-width:900px){
+ .cover-story{padding:24px 20px 130px;min-height:0}
+ .cover-story::after{height:124px}
+ .cover-story h2{font-size:clamp(34px,4.2vw,44px)}
+ .cover-masthead::before{right:33%;width:160px;height:64px}
+ .article-opening .page-intro::after{width:160px;height:90px}
+}
+@media(max-width:760px){
+ #catalog>.section-head::after,.engagement>.section-head::after,#gecko-species>.section-head::after{opacity:.22;width:116px;height:56px}
+ main:has(.cover) .biomes{padding:24px;margin-bottom:32px}
+ main:has(.cover) .biomes .section-head{padding-bottom:12px}
+ main:has(.cover) .biomes::after{display:none}
+}
+@media(max-width:620px){
+ .cover-masthead::before{right:0;bottom:8px;width:112px;height:88px;opacity:.28}
+ .cover-story{padding:24px 20px 136px}
+ .cover-story h2{font-size:clamp(34px,9vw,44px)}
+ .cover-story::after{height:136px}
+ .index-list{padding:0 16px}
+ .index-list article.index-item{padding:16px 0}
+ .article-opening .page-intro::after{display:none}
+ .site-footer::before{opacity:.3;width:140px}
+ .site-header .nav a{font-size:15px}
+ .site-header .nav{gap:0 12px}
+}
+@media(prefers-reduced-motion:reduce){.biome-card,.index-item h3 a{transition:none!important}}

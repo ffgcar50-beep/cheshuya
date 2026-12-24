@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ящерицы мира: фотографии, каталог видов, гекконы и викторина.">
+  <meta name="theme-color" content="#e8f0ed">
+  <title>Чешуя — Атлас ящериц</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="species.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Чешуя — главная">Чешуя</a>
+      <nav class="nav" aria-label="Навигация по атласу">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="catalog.html">Виды</a>
+        <a href="geckos.html">Гекконы</a>
+        <a href="explore.html">Викторина</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-masthead">
+        <h1 id="cover-title">Чешуя</h1>
+        <div class="cover-edition"><p>Полевой атлас ящериц</p><a href="catalog.html">Открыть каталог</a></div>
+      </div>
+      <div class="cover-spread">
+      <figure class="cover-visual">
+        <div class="cover-image">
+          <img id="hero-image" alt="" width="900" height="700" hidden fetchpriority="high" decoding="async">
+          <p class="photo-fallback" id="hero-fallback">Фотография не загрузилась.</p>
+        </div>
+        <figcaption class="cover-caption">
+          <div class="cover-species" id="hero-species">Пантеровый хамелеон</div>
+          <p class="photo-credit" id="hero-credit"></p>
+        </figcaption>
+      </figure>
+      <div class="cover-story">
+        <h2>Два глаза,<br>два направления</h2>
+        <div><p>Хамелеон может двигать глазами независимо. Когда он замечает добычу, оба глаза наводятся на неё.</p>
+          <a class="story-link" href="catalog.html?species=chameleon">О пантеровом хамелеоне</a></div>
+      </div>
+      </div>
+    </section>
+    <section class="home-index" aria-labelledby="index-title">
+      <div class="section-head"><h2 id="index-title">Путеводитель по атласу</h2><p class="section-copy" id="home-index-count">Ящерицы и места их обитания.</p></div>
+      <div class="index-layout">
+        <article class="index-feature">
+          <div class="preview-image" data-preview-photo="day"></div>
+          <div class="index-feature-copy">
+            <h3>Как устроены гекконы</h3>
+            <p>Пальцы, глаза, хвост и размножение.</p>
+            <a class="secondary-button" href="geckos.html">Читать статью</a>
+          </div>
+        </article>
+        <div class="index-list">
+          <article class="index-item"><h3><a href="catalog.html">Каталог видов</a></h3><p>Ареал, активность, питание и особенности каждого вида.</p></article>
+          <article class="index-item"><h3><a href="explore.html">Фотовикторина</a></h3><p>Угадайте ящерицу по её способности.</p></article>
+          <article class="index-item"><h3><a href="#biomes">Места обитания</a></h3><p>Тропики, засушливые земли, побережья.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="biomes" class="biomes" aria-labelledby="biomes-title">
+      <div class="section-head"><h2 id="biomes-title">Места обитания</h2><p class="section-copy">Точный ареал указан в профиле каждого вида.</p></div>
+      <div class="biome-grid">
+        <a class="biome-card" href="catalog.html?habitat=тропики"><span class="biome-name">Тропики</span><span class="biome-number" data-biome-count="тропики"></span></a>
+        <a class="biome-card" href="catalog.html?habitat=засушливые"><span class="biome-name">Засушливые земли</span><span class="biome-number" data-biome-count="засушливые"></span></a>
+        <a class="biome-card" href="catalog.html?habitat=побережье"><span class="biome-name">Побережья</span><span class="biome-number" data-biome-count="побережье"></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html">Чешуя</a>
+
+      <a href="sources.html">Источники и фотографии</a>
+    </div>
+  </footer>
+</body>
+</html>
