@@ -8,7 +8,11 @@
   <title>Каталог видов — Чешуя</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lizard-motion.css">
   <script defer src="species.js"></script>
+  <script defer src="lizard-geckos.js"></script>
+  <script defer src="lizard-other.js"></script>
+  <script defer src="lizard-motion.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -70,7 +74,7 @@
   </footer>
   <dialog id="species-profile" class="profile-dialog" aria-labelledby="profile-name">
     <div class="profile-inner">
-      <form method="dialog"><button class="profile-close" type="submit" aria-label="Закрыть профиль">
+      <form method="dialog"><button class="lizard-motion-toggle" id="lizard-motion-toggle" type="button" aria-pressed="true" hidden>Анимация ящерицы: вкл.</button><button class="profile-close" type="submit" aria-label="Закрыть профиль">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>Закрыть</span>
       </button></form>
@@ -96,6 +100,7 @@
         </div>
       </div>
     </div>
+    <div id="lizard-motion-layer" class="lizard-motion-layer" popover="manual" aria-hidden="true"></div>
   </dialog>
 </body>
 </html>
