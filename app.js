@@ -208,6 +208,7 @@
   function renderProfile(item) {
     $('profile-name').textContent = item.name;
     $('profile-latin').textContent = item.latin;
+    if($('profile-play-link')) $('profile-play-link').href='game.html?species='+encodeURIComponent(item.id);
     $('profile-habitat').textContent = biomeLabels[item.habitat] || 'Среда обитания';
     $('profile-description').textContent = fallback(item.description);
     $('profile-fact').textContent = fallback(item.fact);

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исследуйте среду обитания ящерицы в учебной мини-игре Чешуя.">
+  <title>День из жизни — Чешуя</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="species.js"></script>
+  <script defer src="lizard-geckos.js"></script>
+  <script defer src="lizard-other.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body class="game-page">
+<a class="skip-link" href="#main">Перейти к игре</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Чешуя — главная">Чешуя</a>
+    <nav class="nav" aria-label="Навигация по атласу">
+      <a href="index.html">Главная</a><a href="catalog.html">Виды</a><a href="geckos.html">Гекконы</a><a href="explore.html">Викторина</a><a href="game.html" aria-current="page">Игра</a><a href="sources.html">Источники</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="game-main">
+  <div class="game-intro">
+    <div><h1>День из жизни ящерицы</h1></div>
+    <p>Посмотри на мир глазами ящерицы. Найди подходящую еду, исследуй местность и сохрани силы.</p>
+  </div>
+  <div class="game-layout">
+    <section class="game-stage" aria-label="Игровое поле">
+      <div class="game-hud">
+        <div class="game-hud-title"><span id="biome-label">Каменистая равнина</span><strong id="hud-name">Эублефар</strong></div>
+        <div class="game-meter"><label for="fullness">Сытость <b id="fullness-value">75%</b></label><meter id="fullness" min="0" max="100" value="75" low="25" optimum="90"></meter></div>
+        <div class="game-meter"><label for="energy">Силы <b id="energy-value">90%</b></label><meter id="energy" min="0" max="100" value="90" low="25" optimum="90"></meter></div>
+        <div class="game-score"><span>Еда</span><strong><span id="food-count">0</span>/5</strong></div>
+      </div>
+      <div class="game-world" id="game-world" tabindex="0" role="region" aria-label="Игровой мир. Стрелки или WASD — движение. Пробел или E — действие." aria-describedby="game-keys">
+        <svg id="terrain" viewBox="0 0 960 560" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+        <div id="game-objects" aria-hidden="true"></div>
+        <div id="game-player" class="game-player" aria-hidden="true"><div class="game-player-sprite"></div><span class="game-self-marker"></span></div>
+        <div class="game-overlay" id="game-overlay">
+          <div class="game-overlay-box">
+            <p class="game-eyebrow" id="overlay-kicker">ЕСЛИ БЫ ТЫ БЫЛ ЯЩЕРИЦЕЙ</p>
+            <h2 id="overlay-title">Выбери вид</h2>
+            <p id="overlay-text">Каждый вид живёт в своей среде и ищет разную пищу. Начни с выбора в панели рядом.</p>
+            <button type="button" class="game-primary" id="overlay-action">Начать игру</button>
+          </div>
+        </div>
+        <p class="game-world-label" id="world-label">Поле наблюдений</p>
+      </div>
+      <div class="game-controls">
+        <div class="game-dpad" role="group" aria-label="Движение">
+          <button type="button" data-dir="up" aria-label="Вверх">↑</button>
+          <button type="button" data-dir="left" aria-label="Влево">←</button>
+          <button type="button" data-dir="down" aria-label="Вниз">↓</button>
+          <button type="button" data-dir="right" aria-label="Вправо">→</button>
+        </div>
+        <div class="game-actions">
+          <button class="game-primary" type="button" id="interact" disabled>Действие <kbd>E</kbd></button>
+          <button class="game-secondary" type="button" id="pause" disabled>Пауза</button>
+          <button class="game-secondary" type="button" id="reset">Сначала</button>
+        </div>
+      </div>
+      <p class="game-keys" id="game-keys">Стрелки / WASD — ходить · Пробел / E — съесть еду, отдохнуть или встретиться · Esc — пауза. На телефоне — кнопки движения или коснись нужной точки.</p>
+      <div id="game-feedback" class="game-feedback" role="status" aria-live="polite">Готов к исследованию.</div>
+    </section>
+    <aside class="game-side" aria-label="Настройки и цели">
+      <div class="game-card game-species">
+        
+        <label for="species-select">Кем играем?</label>
+        <select id="species-select"></select>
+        <div id="species-art" class="game-species-art" aria-hidden="true"></div>
+        <strong id="species-latin" class="game-latin"></strong>
+        <dl><dt>Среда</dt><dd id="species-habitat"></dd><dt>Рацион</dt><dd id="species-diet"></dd></dl>
+        <button class="game-primary" id="start" type="button">Начать игру</button>
+      </div>
+      <div class="game-card">
+        <h2 class="game-goal-title">Задачи</h2>
+        <ul class="game-goals">
+          <li id="goal-food"><span aria-hidden="true">○</span> Найти 5 порций пищи</li>
+          <li id="goal-rest"><span aria-hidden="true">○</span> Отдохнуть в укрытии</li>
+          <li id="goal-meet"><span aria-hidden="true">○</span> Наблюдать сородича</li>
+        </ul>
+        <p class="game-mini-note">Синий круг — наблюдение, красный — охраняемая территория. В игре один сородич может ненадолго сопровождать тебя, другой охраняет свою территорию.</p>
+      </div>
+    </aside>
+  </div>
+  <section class="game-note">
+    <h2>Это модель, а не научный эксперимент</h2>
+    <p>Среда, вид и допустимые виды пищи основаны на данных атласа. Размеры, скорость, запас сил, сценарии общения и игровой распорядок упрощены; они не описывают точное поведение каждого вида. Дружелюбные встречи и временное сопровождение в игре вымышлены: это не обещание, что ящерицы образуют стаи. У некоторых видов природный рацион изучен недостаточно.</p>
+    <a href="catalog.html">Узнать больше о видах →</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="index.html">Чешуя</a><a href="sources.html">Источники и фотографии</a></div></footer>
+</body>
+</html>
