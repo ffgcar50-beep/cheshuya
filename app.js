@@ -234,6 +234,7 @@
   }
   function showProfile(item) {
     activeProfileId = item.id;
+    dialog.dataset.activeSpecies = item.id;
     renderProfile(item);
     updateProfileNavigation(item);
   }
@@ -243,6 +244,7 @@
     if (!next || index<0) return;
     showProfile(next);
     focusProfile();
+    window.LizardMotion?.start(next.id);
   }
   $('profile-prev')?.addEventListener('click',()=>stepProfile(-1));
   $('profile-next')?.addEventListener('click',()=>stepProfile(1));
@@ -254,8 +256,11 @@
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open','');
     focusProfile();
+    window.LizardMotion?.start(item.id);
   }
   dialog?.addEventListener('close', () => {
+    window.LizardMotion?.stop();
+    delete dialog.dataset.activeSpecies;
     if (opener?.isConnected && !opener.closest('[hidden]')) opener.focus();
     else $('catalog-title').focus({preventScroll:true});
     opener = null;
@@ -263,10 +268,11 @@
     profileItems=[];
   });
   // Escape uses the native dialog cancel behavior; clicking its backdrop also closes.
+  dialog?.addEventListener('cancel',()=>window.LizardMotion?.stop());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog?.querySelector('form')?.addEventListener('submit', event => {
     if (typeof dialog.close !== 'function') {
-      event.preventDefault(); dialog.removeAttribute('open'); opener?.focus();
+      event.preventDefault(); window.LizardMotion?.stop();dialog.removeAttribute('open'); opener?.focus();
     }
   });
   grid?.addEventListener('click', event => {
