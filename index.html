@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ящерицы мира: фотографии, каталог видов, гекконы и викторина.">
-  <meta name="theme-color" content="#e8f0ed">
+  <meta name="theme-color" content="#c7fa4d">
   <title>Чешуя — Атлас ящериц</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles-4366d32aa895.css">
+  <link rel="stylesheet" href="type-display.css?v=3249d1f753a3">
+  <link rel="stylesheet" href="styles-eb69a5eb7b15.css">
   <script defer src="species.js?v=804dfabced60"></script>
   <script defer src="app.js?v=77c5a22ebd1e"></script>
 </head>
@@ -29,26 +30,29 @@
   <main id="main">
 
     <section class="cover" aria-labelledby="cover-title">
-      <div class="cover-masthead">
-        <h1 id="cover-title">Чешуя</h1>
-        <div class="cover-edition"><p>Полевой атлас ящериц</p><a href="catalog.html">Открыть каталог</a></div>
-      </div>
       <div class="cover-spread">
-      <figure class="cover-visual">
-        <div class="cover-image">
-          <img id="hero-image" alt="" width="900" height="700" hidden fetchpriority="high" decoding="async">
-          <p class="photo-fallback" id="hero-fallback">Фотография не загрузилась.</p>
+        <div class="cover-copy">
+          <div class="cover-masthead">
+            <h1 id="cover-title">Ящерицы<br>в своей<br>стихии</h1>
+            <p class="cover-edition">Полевой атлас: строение, среда и поведение.</p>
+          </div>
+          <div class="cover-story">
+            <h2>Два глаза,<br>два направления</h2>
+            <p>Хамелеон может двигать глазами независимо. Когда он замечает добычу, оба глаза наводятся на неё.</p>
+            <a class="story-link" href="catalog.html?species=chameleon">О пантеровом хамелеоне</a>
+          </div>
+          <a class="cover-action" href="catalog.html">Открыть каталог</a>
         </div>
-        <figcaption class="cover-caption">
-          <div class="cover-species" id="hero-species">Пантеровый хамелеон</div>
-          <p class="photo-credit" id="hero-credit"></p>
-        </figcaption>
-      </figure>
-      <div class="cover-story">
-        <h2>Два глаза,<br>два направления</h2>
-        <div><p>Хамелеон может двигать глазами независимо. Когда он замечает добычу, оба глаза наводятся на неё.</p>
-          <a class="story-link" href="catalog.html?species=chameleon">О пантеровом хамелеоне</a></div>
-      </div>
+        <figure class="cover-visual">
+          <div class="cover-image">
+            <img id="hero-image" alt="" width="900" height="700" hidden fetchpriority="high" decoding="async">
+            <p class="photo-fallback" id="hero-fallback">Фотография не загрузилась.</p>
+          </div>
+          <figcaption class="cover-caption">
+            <div class="cover-species" id="hero-species">Пантеровый хамелеон</div>
+            <p class="photo-credit" id="hero-credit"></p>
+          </figcaption>
+        </figure>
       </div>
     </section>
     <section class="home-index" aria-labelledby="index-title">
