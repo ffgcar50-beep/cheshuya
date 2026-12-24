@@ -1,0 +1,16 @@
+/* Provenance notice and legal-information page, separate from the shared design. */
+.site-footer .footer-inner{flex-wrap:wrap}
+.footer-rights-notice{margin:0;max-width:54ch;font-size:14px;line-height:1.55;color:#e2f1d7;flex:1 1 36ch}
+.footer-rights-links{display:flex;flex-direction:column;gap:6px;max-width:100%;font-size:14px;color:#e2f1d7}
+.footer-rights-links a{overflow-wrap:anywhere}
+.footer-rights-links a:focus-visible,.origin-note a:focus-visible,.origin-note button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.origin-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:12px clamp(16px,4vw,48px);background:#c7fa4d;color:#151c0e;font:400 16px/1.45 var(--sans,Arial,sans-serif)}
+.origin-note p{margin:0;overflow-wrap:anywhere}
+.origin-note a{font-weight:700;text-decoration:underline}
+.origin-note button{min-height:32px;padding:4px 10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.rights-page{max-width:960px;margin-inline:auto;padding:clamp(28px,5vw,70px) var(--gutter,20px)}
+.rights-page h1{font-family:var(--display,var(--serif,Georgia,serif));font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 28px;color:var(--deep,#121a15)}
+.rights-page h2{font-size:24px;margin:32px 0 10px}
+.rights-page p{max-width:72ch;margin:0 0 18px;line-height:1.65}
+.rights-page a{overflow-wrap:anywhere;text-decoration:underline}
+@media(max-width:600px){.site-footer .footer-inner{align-items:flex-start;gap:16px}.footer-rights-notice{flex-basis:100%}.footer-rights-links{flex-basis:100%}.origin-note{justify-content:flex-start}}
