@@ -1,94 +1,68 @@
-/* A finite field-guide illustration, shown in its own peripheral lane. */
-html.lizard-motion-enabled {
-  --lizard-lane: 112px;
-  --lizard-width: clamp(138px, 13vw, 188px);
-}
-html.lizard-motion-enabled .profile-dialog {
-  margin: auto auto calc(var(--lizard-lane) + env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - var(--lizard-lane) - 16px - env(safe-area-inset-bottom, 0px));
-}
+/* Live, decorative field-guide illustrations; movement is generated locally by JS. */
 .lizard-motion-toggle {
-  min-height: 34px;
-  font: inherit;
-  font-size: .83rem;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  cursor: pointer;
-  padding: 3px 8px;
-  margin-right: auto;
+  min-height:34px;
+  font:inherit;
+  font-size:.83rem;
+  color:inherit;
+  background:transparent;
+  border:0;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  cursor:pointer;
+  padding:3px 8px;
+  margin-right:auto;
 }
-.lizard-motion-toggle:focus-visible {outline: 2px solid currentColor; outline-offset: 3px}
-.lizard-motion-toggle[aria-pressed=false] {text-decoration-style: dotted}
+.lizard-motion-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.lizard-motion-toggle[aria-pressed=false] {text-decoration-style:dotted}
 .lizard-motion-layer {
-  display: none;
-  position: fixed;
-  inset: auto 0 env(safe-area-inset-bottom, 0px) 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: var(--lizard-lane,112px);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-  color: inherit;
+  display:none;
+  position:fixed;
+  inset:0;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+  color:inherit;
+  --lizard-width:clamp(116px,11vw,168px);
 }
-.lizard-motion-layer::backdrop {background: transparent;pointer-events: none}
+.lizard-motion-layer * {pointer-events:none}
+.lizard-motion-layer::backdrop {background:transparent;pointer-events:none}
 .lizard-motion-layer:popover-open {display:block}
 .lizard-motion-carrier {
-  position: absolute;
-  left: 0;
-  bottom: 3px;
-  width: var(--lizard-width);
-  animation: lizard-travel var(--crawl-time,9.2s) linear both;
-  will-change: transform;
+  position:absolute;
+  left:0;
+  top:0;
+  width:var(--lizard-width);
+  opacity:0;
+  transform-origin:center;
+  will-change:transform,opacity;
 }
-.lizard-motion-layer[data-direction="left"] .lizard-motion-carrier {animation-direction: reverse}
-.lizard-motion-layer[data-direction="left"] .lizard-motion-facing {transform:scaleX(-1)}
-/* Illustrative species character, not measured biomechanics. */
-.lizard-motion-layer[data-species="chameleon"] {--crawl-time:9.8s;--stride:1.04s;--delay:-.52s;--leg-angle:8deg;--tail-angle:2deg;--body-lift:1px}
-.lizard-motion-layer[data-species="iguana"] {--crawl-time:9.6s;--stride:.85s;--delay:-.425s;--leg-angle:9deg;--tail-angle:4deg;--body-lift:1px}
-.lizard-motion-layer[data-species="skink"] {--crawl-time:9.3s;--stride:.72s;--delay:-.36s;--leg-angle:9deg;--tail-angle:7deg;--body-lift:.5px}
-.lizard-motion-layer:is([data-species="house"],[data-species="mourning"],[data-species="day"]) {--crawl-time:8.6s;--stride:.4s;--delay:-.2s;--leg-angle:14deg;--tail-angle:5deg;--body-lift:1.5px}
-.lizard-motion-layer:is([data-species="leopard"],[data-species="crested"],[data-species="tokay"],[data-species="gargoyle"],[data-species="leaf"]) {--crawl-time:9s;--stride:.55s;--delay:-.275s;--leg-angle:11deg;--tail-angle:4deg;--body-lift:1.5px}
-.lizard-motion-body {
-  animation: lizard-body var(--stride,.6s) ease-in-out infinite;
-  transform-origin: 50% 62%;
-}
-.lizard-motion-body svg {
-  display:block;
-  width:100%;
-  height:auto;
-  overflow:visible;
-}
-.lizard-motion-body :is(.leg-fl,.leg-br,.leg-fr,.leg-bl,.tail) {
-  transform-box: fill-box;
-  transform-origin: center center;
-}
-.lizard-motion-body :is(.leg-fl,.leg-br) {animation: lizard-step var(--stride,.6s) ease-in-out infinite}
-.lizard-motion-body :is(.leg-fr,.leg-bl) {animation: lizard-step var(--stride,.6s) ease-in-out var(--delay,-.3s) infinite}
-.lizard-motion-body .tail {animation: lizard-tail var(--stride,.6s) ease-in-out infinite;transform-origin: right center}
-@keyframes lizard-travel {
-  from {transform:translate3d(calc(-1 * var(--lizard-width)),0,0)}
-  to {transform:translate3d(calc(100vw + var(--lizard-width)),0,0)}
-}
+.lizard-motion-layer[data-species="chameleon"] {--stride:1.04s;--delay:-.52s;--leg-angle:8deg;--tail-angle:2deg;--body-lift:1px}
+.lizard-motion-layer[data-species="iguana"] {--stride:.85s;--delay:-.425s;--leg-angle:9deg;--tail-angle:4deg;--body-lift:1px}
+.lizard-motion-layer[data-species="skink"] {--stride:.72s;--delay:-.36s;--leg-angle:9deg;--tail-angle:7deg;--body-lift:.5px}
+.lizard-motion-layer:is([data-species="house"],[data-species="mourning"],[data-species="day"]) {--stride:.4s;--delay:-.2s;--leg-angle:14deg;--tail-angle:5deg;--body-lift:1.5px}
+.lizard-motion-layer:is([data-species="leopard"],[data-species="crested"],[data-species="tokay"],[data-species="gargoyle"],[data-species="leaf"]) {--stride:.55s;--delay:-.275s;--leg-angle:11deg;--tail-angle:4deg;--body-lift:1.5px}
+.lizard-motion-body {animation:lizard-body var(--stride,.6s) ease-in-out infinite;transform-origin:50% 62%}
+.lizard-motion-body svg {display:block;width:100%;height:auto;overflow:visible}
+.lizard-motion-body :is(.leg-fl,.leg-br,.leg-fr,.leg-bl,.tail) {transform-box:fill-box;transform-origin:center}
+.lizard-motion-body :is(.leg-fl,.leg-br) {animation:lizard-step var(--stride,.6s) ease-in-out infinite}
+.lizard-motion-body :is(.leg-fr,.leg-bl) {animation:lizard-step var(--stride,.6s) ease-in-out var(--delay,-.3s) infinite}
+.lizard-motion-body .tail {animation:lizard-tail var(--stride,.6s) ease-in-out infinite;transform-origin:right center}
+.lizard-motion-layer:not([data-moving="true"]) :is(.lizard-motion-body,.leg-fl,.leg-fr,.leg-bl,.leg-br,.tail) {animation-play-state:paused}
 @keyframes lizard-step {0%,100% {transform:rotate(calc(-1 * var(--leg-angle,11deg)))} 50% {transform:rotate(var(--leg-angle,11deg))}}
 @keyframes lizard-tail {0%,100% {transform:rotate(calc(-1 * var(--tail-angle,4deg)))} 50% {transform:rotate(var(--tail-angle,4deg))}}
 @keyframes lizard-body {0%,100% {transform:translateY(0)} 50% {transform:translateY(calc(-1 * var(--body-lift,1.5px)))}}
-@media (max-width:640px) {
-  html.lizard-motion-enabled {--lizard-lane:82px;--lizard-width:128px}
-  html.lizard-motion-enabled .profile-dialog {max-height:calc(100dvh - var(--lizard-lane) - 12px - env(safe-area-inset-bottom,0px))}
-}
-@media (max-height:440px) {
-  html.lizard-motion-enabled {--lizard-lane:64px;--lizard-width:108px}
-}
-@media (prefers-reduced-motion: reduce) {
+@media (max-width:640px) {.lizard-motion-layer {--lizard-width:clamp(82px,26vw,114px)}}
+@media (max-height:440px) {.lizard-motion-layer {--lizard-width:96px}}
+@media (prefers-reduced-motion:reduce) {
   .lizard-motion-layer,.lizard-motion-toggle {display:none!important}
-  html.lizard-motion-enabled .profile-dialog {margin:auto;max-height:calc(100dvh - 32px)}
   .lizard-motion-layer * {animation:none!important}
 }
