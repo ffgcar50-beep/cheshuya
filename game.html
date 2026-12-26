@@ -8,14 +8,14 @@
   <title>День из жизни — Чешуя</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="type-display.css?v=3249d1f753a3">
-  <link rel="stylesheet" href="styles-eb69a5eb7b15.css">
-  <link rel="stylesheet" href="game-07d913a2b4fd.css">
+  <link rel="stylesheet" href="styles-eb69a5eb7b15.css?v=f7855593b446">
+  <link rel="stylesheet" href="game-07d913a2b4fd.css?v=a1ad31311fcc">
   <script defer src="species.js?v=804dfabced60"></script>
   <script defer src="lizard-geckos.js?v=6497dbb253f6"></script>
   <script defer src="lizard-other.js?v=4b80853b70fc"></script>
-  <script defer src="game.js?v=c821438bf160"></script>
+  <script defer src="game.js?v=df2b8ae2f10c"></script>
   <link rel="canonical" href="https://ffgcar50-beep.github.io/cheshuya/game.html">
-  <link rel="stylesheet" href="rights.css?v=f278d484de59">
+  <link rel="stylesheet" href="rights.css?v=05ae9c0b3b1a">
   <script defer src="origin-note.js?v=7faa8289b3cf"></script>
 </head>
 <body class="game-page">
@@ -31,9 +31,28 @@
 <main id="main" class="game-main">
   <div class="game-intro">
     <div><h1>День из жизни ящерицы</h1></div>
-    <p>Посмотри на мир глазами ящерицы. Найди подходящую еду, исследуй местность и сохрани силы.</p>
+    <p>Исследуй среду ящерицы, найди пищу и сохрани силы.</p>
   </div>
-  <div class="game-layout">
+  <section id="game-fallback" class="game-fallback" aria-labelledby="game-fallback-title">
+    <h2 id="game-fallback-title">Как устроена мини-игра</h2>
+    <p>Для запуска игры нужны JavaScript и загруженные данные видов. Без игры можно изучить среду обитания и питание всех двенадцати ящериц в <a href="catalog.html">каталоге видов</a>.</p>
+  </section>
+  <div class="game-layout" id="game-layout" hidden>
+      <section class="game-card game-species" aria-label="Выбор вида">
+
+        <label for="species-select">Кем играем?</label>
+        <select id="species-select" aria-describedby="species-help"></select>
+        <p id="species-help" class="game-mini-note">Другой вид — через «К выбору вида».</p>
+        <button class="game-primary" id="start" type="button">Начать игру</button>
+        <details class="game-species-details">
+          <summary>О выбранном виде</summary>
+          <div class="game-species-detail-content">
+            <div id="species-art" class="game-species-art" aria-hidden="true"></div>
+            <strong id="species-latin" class="game-latin"></strong>
+            <dl><dt>Среда</dt><dd id="species-habitat"></dd><dt>Рацион</dt><dd id="species-diet"></dd></dl>
+          </div>
+        </details>
+      </section>
     <section class="game-stage" aria-label="Игровое поле">
       <div class="game-hud">
         <div class="game-hud-title"><span id="biome-label">Каменистая равнина</span><strong id="hud-name">Эублефар</strong></div>
@@ -41,7 +60,7 @@
         <div class="game-meter"><label for="energy">Силы <b id="energy-value">90%</b></label><meter id="energy" min="0" max="100" value="90" low="25" optimum="90"></meter></div>
         <div class="game-score"><span>Еда</span><strong><span id="food-count">0</span>/5</strong></div>
       </div>
-      <div class="game-world" id="game-world" tabindex="0" role="region" aria-label="Игровой мир. Стрелки или WASD — движение. Пробел или E — действие." aria-describedby="game-keys">
+      <div class="game-world" id="game-world" tabindex="-1" role="region" aria-label="Игровой мир. Стрелки или WASD — движение. Пробел или E — действие." aria-describedby="game-keys">
         <svg id="terrain" viewBox="0 0 960 560" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
         <div id="game-objects" aria-hidden="true"></div>
         <div id="game-player" class="game-player" aria-hidden="true"><div class="game-player-sprite"></div><span class="game-self-marker"></span></div>
@@ -49,48 +68,37 @@
           <div class="game-overlay-box">
             <p class="game-eyebrow" id="overlay-kicker">ЕСЛИ БЫ ТЫ БЫЛ ЯЩЕРИЦЕЙ</p>
             <h2 id="overlay-title">Выбери вид</h2>
-            <p id="overlay-text">Каждый вид живёт в своей среде и ищет разную пищу. Начни с выбора в панели рядом.</p>
-            <button type="button" class="game-primary" id="overlay-action">Начать игру</button>
+            <p id="overlay-text">Каждый вид живёт в своей среде и ищет разную пищу. Выбери вид и нажми «Начать игру» в панели выбора.</p>
+            <button type="button" class="game-primary" id="overlay-action" hidden>Начать игру</button>
           </div>
         </div>
         <p class="game-world-label" id="world-label">Поле наблюдений</p>
       </div>
       <div class="game-controls">
         <div class="game-dpad" role="group" aria-label="Движение">
-          <button type="button" data-dir="up" aria-label="Вверх"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-          <button type="button" data-dir="left" aria-label="Влево"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-          <button type="button" data-dir="down" aria-label="Вниз"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m7-7-7 7-7-7"/></svg></button>
-          <button type="button" data-dir="right" aria-label="Вправо"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" data-dir="up" disabled aria-label="Вверх"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          <button type="button" data-dir="left" disabled aria-label="Влево"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+          <button type="button" data-dir="down" disabled aria-label="Вниз"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m7-7-7 7-7-7"/></svg></button>
+          <button type="button" data-dir="right" disabled aria-label="Вправо"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
         </div>
         <div class="game-actions">
           <button class="game-primary" type="button" id="interact" disabled>Действие <kbd>E</kbd></button>
           <button class="game-secondary" type="button" id="pause" disabled>Пауза</button>
-          <button class="game-secondary" type="button" id="reset">Сначала</button>
+          <button class="game-secondary" type="button" id="reset" disabled>К выбору вида</button>
         </div>
       </div>
-      <p class="game-keys" id="game-keys">Стрелки / WASD — ходить · Пробел / E — съесть еду, отдохнуть или встретиться · Esc — пауза. На телефоне — кнопки движения или коснись нужной точки.</p>
+      <p class="game-keys" id="game-keys">Стрелки / WASD — ходить · Пробел / E — съесть еду, отдохнуть или встретиться · Esc — пауза. На телефоне — кнопки движения или коснись нужной точки. Кнопки работают во время прогулки.</p>
       <div id="game-feedback" class="game-feedback" role="status" aria-live="polite">Готов к исследованию.</div>
     </section>
-    <aside class="game-side" aria-label="Настройки и цели">
-      <div class="game-card game-species">
-        
-        <label for="species-select">Кем играем?</label>
-        <select id="species-select"></select>
-        <div id="species-art" class="game-species-art" aria-hidden="true"></div>
-        <strong id="species-latin" class="game-latin"></strong>
-        <dl><dt>Среда</dt><dd id="species-habitat"></dd><dt>Рацион</dt><dd id="species-diet"></dd></dl>
-        <button class="game-primary" id="start" type="button">Начать игру</button>
-      </div>
-      <div class="game-card">
+      <section class="game-card game-goal-card" aria-label="Цели прогулки">
         <h2 class="game-goal-title">Задачи</h2>
         <ul class="game-goals">
-          <li id="goal-food"><span aria-hidden="true">○</span> Найти 5 порций пищи</li>
-          <li id="goal-rest"><span aria-hidden="true">○</span> Отдохнуть в укрытии</li>
-          <li id="goal-meet"><span aria-hidden="true">○</span> Наблюдать сородича</li>
+          <li id="goal-food"><span aria-hidden="true">○</span> <span class="game-goal-text">Найти 5 порций пищи <span class="game-goal-status">Не выполнено</span></span></li>
+          <li id="goal-rest"><span aria-hidden="true">○</span> <span class="game-goal-text">Отдохнуть в укрытии <span class="game-goal-status">Не выполнено</span></span></li>
+          <li id="goal-meet"><span aria-hidden="true">○</span> <span class="game-goal-text">Наблюдать сородича <span class="game-goal-status">Не выполнено</span></span></li>
         </ul>
         <p class="game-mini-note">Синий круг — наблюдение, красный — охраняемая территория. В игре один сородич может ненадолго сопровождать тебя, другой охраняет свою территорию.</p>
-      </div>
-    </aside>
+      </section>
   </div>
   <section class="game-note">
     <h2>Это модель, а не научный эксперимент</h2>
@@ -101,9 +109,9 @@
 <footer class="site-footer">
     <div class="footer-inner">
       <a class="brand" href="index.html">Чешуя</a>
-      <p class="footer-rights-notice">Чешуя — образовательный атлас. Права на охраняемые оригинальные материалы сохранены. Фотографии и шрифты — по указанным лицензиям.</p>
+      <p class="footer-rights-notice">Образовательный атлас ящериц.</p>
       <div class="footer-rights-links">
-        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал: ffgcar50-beep.github.io/cheshuya/</a>
+        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал проекта</a>
         <a href="sources.html">Источники и фотографии</a>
         <a href="rights.html">Условия использования</a>
       </div>

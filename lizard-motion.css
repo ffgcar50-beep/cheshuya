@@ -1,18 +1,18 @@
 /* Live, decorative field-guide illustrations; movement is generated locally by JS. */
 .lizard-motion-toggle {
-  min-height:34px;
+  min-height:44px;
   font:inherit;
-  font-size:.83rem;
+  font-size:.85rem;line-height:1.2;
   color:inherit;
   background:transparent;
   border:0;
   text-decoration:underline;
   text-underline-offset:.2em;
   cursor:pointer;
-  padding:3px 8px;
+  padding:4px 2px;
   margin-right:auto;
 }
-.lizard-motion-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.lizard-motion-toggle:focus-visible {outline:3px solid #006447;outline-offset:2px}
 .lizard-motion-toggle[aria-pressed=false] {text-decoration-style:dotted}
 .lizard-motion-layer {
   display:none;
@@ -60,7 +60,7 @@
 @keyframes lizard-step {0%,100% {transform:rotate(calc(-1 * var(--leg-angle,11deg)))} 50% {transform:rotate(var(--leg-angle,11deg))}}
 @keyframes lizard-tail {0%,100% {transform:rotate(calc(-1 * var(--tail-angle,4deg)))} 50% {transform:rotate(var(--tail-angle,4deg))}}
 @keyframes lizard-body {0%,100% {transform:translateY(0)} 50% {transform:translateY(calc(-1 * var(--body-lift,1.5px)))}}
-@media (max-width:640px) {.lizard-motion-layer {--lizard-width:clamp(82px,26vw,114px)}}
+@media (max-width:640px) {.lizard-motion-layer {--lizard-width:clamp(74px,22vw,104px)}}
 @media (max-height:440px) {.lizard-motion-layer {--lizard-width:96px}}
 @media (prefers-reduced-motion:reduce) {
   .lizard-motion-layer,.lizard-motion-toggle {display:none!important}

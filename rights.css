@@ -1,9 +1,9 @@
 /* Provenance notice and legal-information page, separate from the shared design. */
-.site-footer .footer-inner{flex-wrap:wrap}
-.footer-rights-notice{margin:0;max-width:54ch;font-size:14px;line-height:1.55;color:#e2f1d7;flex:1 1 36ch}
-.footer-rights-links{display:flex;flex-direction:column;gap:6px;max-width:100%;font-size:14px;color:#e2f1d7}
+.site-footer .footer-inner{flex-wrap:wrap;align-items:center;gap:12px 24px}
+.footer-rights-notice{margin:0;max-width:38ch;font-size:14px;line-height:1.55;color:#e2f1d7;flex:1 1 20ch}
+.footer-rights-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 20px;max-width:100%;font-size:14px;color:#e2f1d7}
 .footer-rights-links a{overflow-wrap:anywhere}
-.footer-rights-links a:focus-visible,.origin-note a:focus-visible,.origin-note button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.footer-rights-links a:focus-visible{outline:3px solid #c7fa4d;outline-offset:3px}.origin-note a:focus-visible,.origin-note button:focus-visible{outline:3px solid #121a15;outline-offset:3px}
 .origin-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:12px clamp(16px,4vw,48px);background:#c7fa4d;color:#151c0e;font:400 16px/1.45 var(--sans,Arial,sans-serif)}
 .origin-note p{margin:0;overflow-wrap:anywhere}
 .origin-note a{font-weight:700;text-decoration:underline}
@@ -13,4 +13,4 @@
 .rights-page h2{font-size:24px;margin:32px 0 10px}
 .rights-page p{max-width:72ch;margin:0 0 18px;line-height:1.65}
 .rights-page a{overflow-wrap:anywhere;text-decoration:underline}
-@media(max-width:600px){.site-footer .footer-inner{align-items:flex-start;gap:16px}.footer-rights-notice{flex-basis:100%}.footer-rights-links{flex-basis:100%}.origin-note{justify-content:flex-start}}
+@media(max-width:600px){.site-footer .footer-inner{align-items:flex-start;gap:12px}.footer-rights-notice,.footer-rights-links{flex-basis:100%}.footer-rights-links{gap:4px 16px}.site-footer .footer-rights-links a{min-height:44px;display:inline-flex;align-items:center}.origin-note{justify-content:flex-start}}

@@ -8,15 +8,15 @@
   <title>Каталог видов — Чешуя</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="type-display.css?v=3249d1f753a3">
-  <link rel="stylesheet" href="styles-eb69a5eb7b15.css">
-  <link rel="stylesheet" href="lizard-motion.css?v=2aee08f5df71">
+  <link rel="stylesheet" href="styles-eb69a5eb7b15.css?v=f7855593b446">
+  <link rel="stylesheet" href="lizard-motion.css?v=a646408aabb6">
   <script defer src="species.js?v=804dfabced60"></script>
   <script defer src="lizard-geckos.js?v=6497dbb253f6"></script>
   <script defer src="lizard-other.js?v=4b80853b70fc"></script>
-  <script defer src="lizard-motion.js?v=b4597c80d173"></script>
-  <script defer src="app.js?v=77c5a22ebd1e"></script>
+  <script defer src="lizard-motion.js?v=b8bf06a864ae"></script>
+  <script defer src="app.js?v=e9f1aa3be833"></script>
   <link rel="canonical" href="https://ffgcar50-beep.github.io/cheshuya/catalog.html">
-  <link rel="stylesheet" href="rights.css?v=f278d484de59">
+  <link rel="stylesheet" href="rights.css?v=05ae9c0b3b1a">
   <script defer src="origin-note.js?v=7faa8289b3cf"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
         <h1 id="catalog-title" tabindex="-1">Каталог ящериц</h1>
 
       </div>
-      <div class="atlas-toolbar" id="atlas-toolbar">
+      <div class="atlas-toolbar" id="atlas-toolbar" hidden>
         <div class="filter-stack">
       <div class="group-bar" role="group" aria-label="Группа ящериц">
           <button type="button" class="group-button" data-group="all" aria-pressed="true" aria-controls="species-grid">Все ящерицы</button>
@@ -57,25 +57,138 @@
         </div>
         <div class="search-field">
           <label for="species-search">Название или ареал</label>
-          <input id="species-search" type="search" placeholder="Например, бананоед или Мадагаскар" autocomplete="off" aria-controls="species-grid">
+          <input id="species-search" type="search" maxlength="160" placeholder="Например, бананоед или Мадагаскар" autocomplete="off" aria-controls="species-grid">
         </div>
       </div>
-      <div class="search-status"><p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="clear-search" id="clear-search" hidden>Сбросить фильтры</button></div>
-      <div id="species-grid" class="species-grid"></div>
+      <div class="search-status" id="search-status" hidden><p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="clear-search" id="clear-search" hidden>Сбросить фильтры</button></div>
+      <div id="species-grid" class="species-grid" hidden></div>
       <div class="empty-state" id="empty-state" hidden>
         <h3 id="empty-title">Ничего не найдено</h3>
         <p id="empty-copy">Попробуйте другое название или снимите фильтр.</p>
         <button type="button" class="primary-button" id="reset-search">Показать все виды</button>
       </div>
-      <noscript><p>Для поиска и открытия профилей включите JavaScript в браузере.</p></noscript>
+      <section id="catalog-fallback" class="catalog-fallback" aria-labelledby="fallback-title">
+        <h2 id="fallback-title">Все 12 видов</h2>
+        <p>Откройте описание, чтобы прочитать о среде обитания, питании и особенностях вида. Поиск и анимация доступны при включённом JavaScript.</p>
+        <div class="catalog-fallback-list">
+        <article class="catalog-fallback-item" id="species-leopard">
+          <h3>Пятнистый эублефар</h3><p class="species-latin" lang="la">Eublepharis macularius</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-leopard.jpg" alt="Пятнистый эублефар на песке; условия съёмки неизвестны." loading="lazy" decoding="async"><figcaption class="photo-credit">Пятнистый эублефар на песке; условия съёмки неизвестны · Место съёмки не указано<br>Фото: George Chernilevsky (Wikimedia Commons) · <a href="https://commons.wikimedia.org/wiki/Template:PD-self" target="_blank" rel="noopener noreferrer">Общественное достояние (PD-self)</a> · <a href="https://commons.wikimedia.org/wiki/File:Eublepharis_macularius_2009_G6.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-leopard">Фото и лицензия</a><br>Условия съёмки неизвестны<br>Авторский снимок от 9 августа 2009 года. В карточке Wikimedia Commons место и условия съёмки не указаны; фотография не выдаётся за снимок дикого животного.</figcaption></figure>
+            <p>Обитатель сухих каменистых местностей и травянистых равнин. Днём скрывается под камнями, а в темноте выходит на охоту.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Пакистан, Афганистан, северо-запад Индии и Непал</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Преимущественно ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые, пауки и другие мелкие беспозвоночные</dd></div></dl>
+            <p><strong>Особенность вида:</strong> В отличие от многих гекконов, эублефар может моргать: у него есть подвижные веки.</p><h4>Научные источники</h4><ul><li><a href="https://reptile-database.reptarium.cz/Eublepharis/macularius" target="_blank" rel="noopener noreferrer">The Reptile Database: Eublepharis macularius</a></li><li><a href="https://www.belfastcity.gov.uk/zoo/our-animals/reptiles/leopard-gecko" target="_blank" rel="noopener noreferrer">Belfast Zoo: Leopard gecko</a></li></ul>
+            <a href="game.html?species=leopard">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-crested">
+          <h3>Реснитчатый геккон-бананоед</h3><p class="species-latin" lang="la">Correlophus ciliatus</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-crested.jpg" alt="Реснитчатый геккон-бананоед на листе." loading="lazy" decoding="async"><figcaption class="photo-credit">Реснитчатый геккон-бананоед на листе · Новая Каледония<br>Фото: Lennart Hudel · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://www.inaturalist.org/observations/21630200" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-crested">Фото и лицензия</a><br>Полевое наблюдение iNaturalist: вид подтверждён сообществом, животное не отмечено как содержащееся в неволе.</figcaption></figure>
+            <p>Влажные леса Новой Каледонии — единственное место его естественного обитания. Ночью он ищет пищу среди ветвей и листьев, а днём прячется в густой растительности.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Юг Новой Каледонии, Океания</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые и плоды; точный состав дикого рациона изучен слабо</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Долгое время вид считали исчезнувшим, пока в 1994 году его вновь не обнаружили.</p><h4>Научные источники</h4><ul><li><a href="https://zooboise.org/animals/crested-gecko/" target="_blank" rel="noopener noreferrer">Zoo Boise: Crested gecko</a></li><li><a href="https://burpee.org/zoology/crested-gecko/" target="_blank" rel="noopener noreferrer">Burpee Museum of Natural History: Crested Gecko</a></li></ul>
+            <a href="game.html?species=crested">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-agama">
+          <h3>Бородатая агама</h3><p class="species-latin" lang="la">Pogona vitticeps</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-agama.jpg" alt="Бородатая агама на открытом грунте в Австралии." loading="lazy" decoding="async"><figcaption class="photo-credit">Бородатая агама на открытом грунте в Австралии · Риверленд, Южная Австралия, Австралия<br>Фото: Joshua S. Martin · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://www.inaturalist.org/observations/181516014" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-agama">Фото и лицензия</a><br>Полевое наблюдение iNaturalist в естественном ареале; вид подтверждён сообществом.</figcaption></figure>
+            <p>Живёт в сухих редколесьях и полузасушливых кустарниковых ландшафтах. Выбирает возвышенные места, где может греться и осматривать окрестности.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Внутренние районы восточной и центральной Австралии</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Днём</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Листья, плоды, цветы, насекомые, иногда мелкие позвоночные</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Агамы используют движения головы и изменение цвета «бороды» как сигналы для сородичей.</p><h4>Научные источники</h4><ul><li><a href="https://australian.museum/learn/animals/reptiles/central-bearded-dragon/" target="_blank" rel="noopener noreferrer">Australian Museum: Central Bearded Dragon</a></li><li><a href="https://collections.museumsvictoria.com.au/species/8375" target="_blank" rel="noopener noreferrer">Museums Victoria: Pogona vitticeps</a></li></ul>
+            <a href="game.html?species=agama">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-tokay">
+          <h3>Геккон токи</h3><p class="species-latin" lang="la">Gekko gecko</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-tokay.jpg" alt="Геккон токи на стене здания в Таиланде." loading="lazy" decoding="async"><figcaption class="photo-credit">Геккон токи на стене здания в Таиланде<br>Фото: Evan Williams · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://www.inaturalist.org/observations/412604664" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-tokay">Фото и лицензия</a><br>Свободноживущее животное на стене здания в естественном ареале; наблюдение iNaturalist.</figcaption></figure>
+            <p>Обитает в тропических лесах, но встречается и в постройках человека. Часто охотится из засады, дожидаясь приближения добычи.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Южная и Юго-Восточная Азия</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые, пауки, иногда мелкие позвоночные</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Своё название геккон получил благодаря громкому повторяющемуся крику самцов, напоминающему «то-кай».</p><h4>Научные источники</h4><ul><li><a href="https://nationalzoo.si.edu/animals/tokay-gecko" target="_blank" rel="noopener noreferrer">Smithsonian’s National Zoo: Tokay gecko</a></li><li><a href="https://www.zoo-frankfurt.de/en/tiere-von-a-z-detailansicht/animal/tiere-von-a-z-detailansicht/tokeh" target="_blank" rel="noopener noreferrer">Zoo Frankfurt: Tokey gecko</a></li></ul>
+            <a href="game.html?species=tokay">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-day">
+          <h3>Большая мадагаскарская фельзума</h3><p class="species-latin" lang="la">Phelsuma grandis</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-day.jpg" alt="Большая мадагаскарская фельзума (Phelsuma grandis), Нуси-Комба, Мадагаскар." loading="lazy" decoding="async"><figcaption class="photo-credit">Большая мадагаскарская фельзума (Phelsuma grandis), Нуси-Комба, Мадагаскар<br>Фото: Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Madagascar_giant_day_gecko_(Phelsuma_grandis)_Nosy_Komba.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-day">Фото и лицензия</a><br>Полевой снимок автора на острове Нуси-Комба, 9 декабря 2018 г. (Wikimedia Commons).</figcaption></figure>
+            <p>Ярко-зелёная ящерица с красными отметинами, населяющая тёплые влажные леса. Она хорошо лазает по стволам и ветвям и активна при дневном свете.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Север Мадагаскара и остров Нуси-Бе</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Днём</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые, цветочный нектар и другая растительная пища</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Микроскопические волоски на пальцах помогают фельзуме держаться даже на гладком стекле.</p><h4>Научные источники</h4><ul><li><a href="https://zoo.gdansk.pl/en/animals/giant-madagascar-day-gecko/" target="_blank" rel="noopener noreferrer">Gdańsk Zoo: Giant Madagascar Day Gecko</a></li><li><a href="https://www.saczoo.org/madagascar-giant-day-gecko" target="_blank" rel="noopener noreferrer">Sacramento Zoo: Madagascar Giant Day Gecko</a></li></ul>
+            <a href="game.html?species=day">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-chameleon">
+          <h3>Пантеровый хамелеон</h3><p class="species-latin" lang="la">Furcifer pardalis</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-chameleon.jpg" alt="Пантеровый хамелеон (Furcifer pardalis), заповедник Локобе, Мадагаскар." loading="lazy" decoding="async"><figcaption class="photo-credit">Пантеровый хамелеон (Furcifer pardalis), заповедник Локобе, Мадагаскар<br>Фото: Marius Burger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Furcifer_pardalis_188585705.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-chameleon">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №111698001, 13 апреля 2014 г., заповедник Локобе.</figcaption></figure>
+            <p>Встречается в лесах, кустарниках, на опушках и в других открытых для солнца местах. Хватательные лапы и цепкий хвост помогают ему перемещаться по веткам.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Северо-восток и северо-запад Мадагаскара</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Днём</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Преимущественно насекомые и другие беспозвоночные</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Глаза хамелеона могут двигаться независимо, а обнаружив добычу, он направляет оба глаза на цель.</p><h4>Научные источники</h4><ul><li><a href="https://www.wildlifemadagascar.org/animals/panther-chameleon/" target="_blank" rel="noopener noreferrer">Wildlife Madagascar: Panther Chameleon</a></li><li><a href="https://wildlifemadagascar.org/wp-content/uploads/2023/08/Eppley_2019-Furcifer_pardalis.pdf" target="_blank" rel="noopener noreferrer">Eppley, Herpetology Notes (2019): наблюдения в природе</a></li></ul>
+            <a href="game.html?species=chameleon">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-iguana">
+          <h3>Морская игуана</h3><p class="species-latin" lang="la">Amblyrhynchus cristatus</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-iguana.jpg" alt="Морская игуана (Amblyrhynchus cristatus mertensi), Сан-Кристобаль, Галапагос." loading="lazy" decoding="async"><figcaption class="photo-credit">Морская игуана (Amblyrhynchus cristatus mertensi), Сан-Кристобаль, Галапагос · Сан-Кристобаль, Галапагос, Эквадор<br>Фото: Don Johnston · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Amblyrhynchus_cristatus_mertensi_134058811.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-iguana">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №81722391, 5 декабря 2010 г., Сан-Кристобаль.</figcaption></figure>
+            <p>Обитает на вулканических берегах Галапагосов и добывает пищу в океане. После плавания греется на суше, восстанавливая температуру тела.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Галапагосские острова, Эквадор</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Днём</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Преимущественно морские водоросли</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Особые железы выводят лишнюю соль через ноздри — со стороны это напоминает чихание.</p><h4>Научные источники</h4><ul><li><a href="https://www.nhm.ac.uk/discover/shrinking-galapagos-marine-iguanas.html" target="_blank" rel="noopener noreferrer">Natural History Museum: Marine iguanas</a></li><li><a href="https://www.galapagos.org/about_galapagos/biodiversity//" target="_blank" rel="noopener noreferrer">Galápagos Conservancy: Biodiversity</a></li></ul>
+            <a href="game.html?species=iguana">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-skink">
+          <h3>Обыкновенный синеязыкий сцинк</h3><p class="species-latin" lang="la">Tiliqua scincoides</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-skink.jpg" alt="Обыкновенный синеязыкий сцинк (Tiliqua scincoides scincoides), природная территория Werrington Lake Reserve, Сидней." loading="lazy" decoding="async"><figcaption class="photo-credit">Обыкновенный синеязыкий сцинк (Tiliqua scincoides scincoides), природная территория Werrington Lake Reserve, Сидней · Werrington Lake Reserve, Сидней, Австралия<br>Фото: Xyxyzyz · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Eastern_blue-tongued_lizard_(Tiliqua_scincoides_scincoides)_-_2022_werrington_lake_reserve_sydney_2.jpg" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-skink">Фото и лицензия</a><br>Собственный снимок автора в природном резервате Werrington Lake, 28 августа 2022 г. (Wikimedia Commons).</figcaption></figure>
+            <p>Населяет открытые леса, травянистые равнины и другие места с укрытиями. Утром греется на солнце, а позже отправляется искать пищу среди травы и опавших листьев.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Север и восток Австралии</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Днём</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Улитки, насекомые, плоды, ягоды и цветы</dd></div></dl>
+            <p><strong>Особенность вида:</strong> При угрозе сцинк широко раскрывает рот и показывает ярко-синий язык, пытаясь отпугнуть противника.</p><h4>Научные источники</h4><ul><li><a href="https://collections.museumsvictoria.com.au/species/8399" target="_blank" rel="noopener noreferrer">Museums Victoria: Tiliqua scincoides</a></li><li><a href="https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/" target="_blank" rel="noopener noreferrer">Australian Museum: Eastern Blue-tongue Lizard</a></li></ul>
+            <a href="game.html?species=skink">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-gargoyle">
+          <h3>Ушастый новокаледонский геккон</h3><p class="species-latin" lang="la">Rhacodactylus auriculatus</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-gargoyle.jpg" alt="Геккон гаргулья среди опавших листьев и растений в Новой Каледонии." loading="lazy" decoding="async"><figcaption class="photo-credit">Геккон гаргулья среди опавших листьев и растений в Новой Каледонии · Новая Каледония<br>Фото: Ben Keen · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://www.inaturalist.org/observations/321304230" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-gargoyle">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №321304230, Новая Каледония. Подтверждённое сообществом определение вида.</figcaption></figure>
+            <p>Геккон-гаргулья живёт во влажных лесах, кустарниковых зарослях маки и на опушках. Передвигается по невысоким деревьям и кустам, иногда спускается на землю.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Остров Гранд-Тер, Новая Каледония</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Преимущественно ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Членистоногие, мелкие ящерицы, моллюски, части цветков и сок растений</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Полевые наблюдения показали, что геккон-гаргулья может охотиться на других ящериц, в том числе небольших сцинков и гекконов.</p><h4>Научные источники</h4><ul><li><a href="https://www.artfulauriculatus.com/uploads/1/1/8/0/118053559/ecological_observations_on_the_gargoyle_gecko_rhacodactylus_auriculatus_in_southern_new_caledonia.pdf" target="_blank" rel="noopener noreferrer">Snyder, Snyder &amp; Bauer (2010), Salamandra: полевые наблюдения в Новой Каледонии</a></li><li><a href="https://www.bgsu.edu/content/bgsu/en/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/new-caledonian-gargoyle-gecko.html" target="_blank" rel="noopener noreferrer">Bowling Green State University: New Caledonian Gargoyle Gecko</a></li><li><a href="https://earaza.ru/wp-content/uploads/inf-sb-34-2.pdf#page=45" target="_blank" rel="noopener noreferrer">ЕАРАЗА: русские названия видов зоопарков</a></li></ul>
+            <a href="game.html?species=gargoyle">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-leaf">
+          <h3>Фантастический листохвостый геккон</h3><p class="species-latin" lang="la">Uroplatus phantasticus</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-leaf.jpg" alt="Фантастический листохвостый геккон на ветке в лесу Мадагаскара." loading="lazy" decoding="async"><figcaption class="photo-credit">Фантастический листохвостый геккон на ветке в лесу Мадагаскара · Национальный парк Раномафана, Мадагаскар<br>Фото: Marius Burger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://www.inaturalist.org/observations/107110417" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-leaf">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №107110417, национальный парк Раномафана, Мадагаскар.</figcaption></figure>
+            <p>Этот геккон, известный также как фантастичный плоскохвостый или сатанинский, прячется среди ветвей и листьев во влажных лесах. Его коричневатая окраска, уплощённый хвост и неровности кожи позволяют сливаться с сухой растительностью.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Восточные тропические леса Мадагаскара</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые; точный состав дикого рациона изучен слабо</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Хвост похож на опавший лист даже с имитацией надрывов и прожилок.</p><h4>Научные источники</h4><ul><li><a href="https://nationalzoo.si.edu/animals/phantastic-leaf-tailed-gecko" target="_blank" rel="noopener noreferrer">Smithsonian’s National Zoo: Phantastic leaf-tailed gecko</a></li><li><a href="https://cites.org/sites/default/files/common/cop/13/inf/E13i-29.pdf#page=28" target="_blank" rel="noopener noreferrer">CITES: CoP13 Inf. 29, сведения об Uroplatus phantasticus</a></li><li><a href="https://earaza.ru/wp-content/uploads/inf-sb-34-2.pdf#page=45" target="_blank" rel="noopener noreferrer">ЕАРАЗА: русские названия видов зоопарков</a></li></ul>
+            <a href="game.html?species=leaf">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-mourning">
+          <h3>Траурный геккон</h3><p class="species-latin" lang="la">Lepidodactylus lugubris</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-mourning.jpg" alt="Траурный геккон на зелёном листе в Новой Каледонии." loading="lazy" decoding="async"><figcaption class="photo-credit">Траурный геккон на зелёном листе в Новой Каледонии · Новая Каледония<br>Фото: Lennart Hudel · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://www.inaturalist.org/observations/21699127" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-mourning">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №21699127 в Новой Каледонии; свободноживущее животное. Происхождение конкретной популяции не установлено.</figcaption></figure>
+            <p>Пенангский чешуепалый геккон встречается в прибрежных кустарниках, манграх, лесах и поселениях. Днём скрывается в щелях и под корой, а в темноте ищет добычу на растительности и стенах.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Тропическая Азия и острова Тихого океана; широко расселён человеком</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Преимущественно ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Мелкие насекомые, пауки, нектар и спелые плоды</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Почти все особи — самки, способные размножаться без оплодотворения. Такой способ размножения называется партеногенезом.</p><h4>Научные источники</h4><ul><li><a href="https://www.reptilesofecuador.com/lepidodactylus_lugubris.html" target="_blank" rel="noopener noreferrer">Reptiles of Ecuador: Mourning Gecko, справочник естественной истории</a></li><li><a href="https://anatomypubs.onlinelibrary.wiley.com/doi/10.1002/dvdy.72" target="_blank" rel="noopener noreferrer">Griffing et al. (2019): исследование эмбрионального развития траурного геккона</a></li><li><a href="https://pubs.usgs.gov/of/2023/1066/ofr20231066_appD.pdf#page=26" target="_blank" rel="noopener noreferrer">USGS: полевой определитель пресмыкающихся атолла Уэйк</a></li><li><a href="https://earaza.ru/wp-content/uploads/inf-sb37-2.pdf#page=40" target="_blank" rel="noopener noreferrer">ЕАРАЗА: название Пенангский чешуепалый геккон</a></li></ul>
+            <a href="game.html?species=mourning">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        <article class="catalog-fallback-item" id="species-house">
+          <h3>Обыкновенный домовый геккон</h3><p class="species-latin" lang="la">Hemidactylus frenatus</p>
+          <details><summary>Читать о виде</summary>
+            <figure class="catalog-fallback-photo"><img src="images-house.jpg" alt="Домовый геккон на деревянной поверхности в Малайзии." loading="lazy" decoding="async"><figcaption class="photo-credit">Домовый геккон на деревянной поверхности в Малайзии · Саравак, Малайзия<br>Фото: Marius Burger · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a> · <a href="https://www.inaturalist.org/observations/334974473" target="_blank" rel="noopener noreferrer">Оригинал</a> · <a href="sources.html#credit-house">Фото и лицензия</a><br>Полевое наблюдение iNaturalist №334974473, Саравак, Малайзия; свободноживущее животное.</figcaption></figure>
+            <p>Южноазиатский полупалый геккон встречается в лесистых и каменистых местах, но особенно хорошо приспособлен к жизни возле человека. Днём он скрывается в щелях, а ночью выходит охотиться у стен, на деревьях и скалах.</p><dl class="profile-facts"><div class="profile-fact"><dt>Ареал</dt><dd>Южная и Юго-Восточная Азия; завезён во многие тропические регионы</dd></div><div class="profile-fact"><dt>Активность</dt><dd>Преимущественно ночью</dd></div><div class="profile-fact"><dt>Питание</dt><dd>Насекомые и пауки, иногда мелкие позвоночные</dd></div></dl>
+            <p><strong>Особенность вида:</strong> Геккон научился использовать искусственное освещение: возле фонарей и ламп он находит насекомых, прилетевших на свет.</p><h4>Научные источники</h4><ul><li><a href="https://www.iucngisd.org/gisd/species.php?sc=1344" target="_blank" rel="noopener noreferrer">IUCN Global Invasive Species Database: Hemidactylus frenatus</a></li><li><a href="https://www.biosch.hku.hk/ecology/hkreptiles/lizard/Hemidactylus_frenatus.html" target="_blank" rel="noopener noreferrer">University of Hong Kong: House Gecko</a></li><li><a href="https://earaza.ru/wp-content/uploads/inf-sb37-2.pdf#page=40" target="_blank" rel="noopener noreferrer">ЕАРАЗА: название Южноазиатский полупалый геккон</a></li></ul>
+            <a href="game.html?species=house">Играть за этот вид (нужен JavaScript)</a>
+          </details>
+        </article>
+        </div>
+      </section>
     </section>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <a class="brand" href="index.html">Чешуя</a>
-      <p class="footer-rights-notice">Чешуя — образовательный атлас. Права на охраняемые оригинальные материалы сохранены. Фотографии и шрифты — по указанным лицензиям.</p>
+      <p class="footer-rights-notice">Образовательный атлас ящериц.</p>
       <div class="footer-rights-links">
-        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал: ffgcar50-beep.github.io/cheshuya/</a>
+        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал проекта</a>
         <a href="sources.html">Источники и фотографии</a>
         <a href="rights.html">Условия использования</a>
       </div>
@@ -83,11 +196,16 @@
   </footer>
   <dialog id="species-profile" class="profile-dialog" aria-labelledby="profile-name">
     <div class="profile-inner">
-      <form method="dialog"><button class="lizard-motion-toggle" id="lizard-motion-toggle" type="button" aria-pressed="true" hidden>Анимация ящерицы: вкл.</button><button class="profile-close" type="submit" aria-label="Закрыть профиль">
+      <form method="dialog" class="profile-controls"><button class="lizard-motion-toggle" id="lizard-motion-toggle" type="button" aria-pressed="true" hidden>Анимация ящерицы: вкл.</button><button id="profile-close" class="profile-close" type="submit" aria-label="Закрыть профиль">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span>Закрыть</span>
       </button></form>
-      <nav class="profile-navigation" aria-label="Перейти к другому виду">
+      <div class="profile-heading">
+        <p class="species-habitat" id="profile-habitat"></p>
+        <h2 id="profile-name" tabindex="-1"></h2>
+        <p class="species-latin" id="profile-latin" lang="la"></p>
+      </div>
+      <nav id="profile-navigation" class="profile-navigation" aria-label="Перейти к другому виду">
         <button id="profile-prev" type="button" class="profile-prev">Предыдущий вид</button>
         <p id="profile-position" class="profile-position" role="status"></p>
         <button id="profile-next" type="button" class="profile-next">Следующий вид</button>
@@ -99,9 +217,6 @@
           <figcaption class="photo-credit" id="profile-credit"></figcaption>
         </figure>
         <div class="profile-content">
-          <p class="species-habitat" id="profile-habitat"></p>
-          <h2 id="profile-name" tabindex="-1"></h2>
-          <p class="species-latin" id="profile-latin" lang="la"></p>
           <a id="profile-play-link" class="profile-play-link" href="game.html">Играть за этот вид</a>
           <p class="species-description" id="profile-description"></p>
           <dl class="profile-facts" id="profile-facts"></dl>

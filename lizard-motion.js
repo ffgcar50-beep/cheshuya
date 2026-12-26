@@ -20,9 +20,9 @@
     const b=state.bounds;
     const minDistance=Math.min(112,Math.hypot(b.right-b.left,b.bottom-b.top)*.15);
     let point;
-    for(let i=0;i<12;i++) {
+    for(let i=0;i<20;i++) {
       point={x:randomBetween(rng,b.left,b.right),y:randomBetween(rng,b.top,b.bottom)};
-      if(Math.hypot(point.x-state.x,point.y-state.y)>=minDistance)break;
+      if(Math.hypot(point.x-state.x,point.y-state.y)>=minDistance && !(state.avoid||[]).some(r=>point.x>=r.left&&point.x<=r.right&&point.y>=r.top&&point.y<=r.bottom))break;
     }
     state.target=point;
     state.targetAge=0;
@@ -109,6 +109,7 @@
   function updateControl() {
     control.hidden = !supported || reduced.matches;
     control.setAttribute('aria-pressed',String(enabled));
+    control.setAttribute('aria-label','Анимация ящерицы');
     control.textContent = 'Анимация ящерицы: ' + (enabled ? 'вкл.' : 'выкл.');
   }
   function stop() {
@@ -142,19 +143,20 @@
   function nearRect(x,y,r,rect) {
     return rect && rect.width>0 && rect.height>0 && x+r>=rect.left && x-r<=rect.right && y+r>=rect.top && y-r<=rect.bottom;
   }
+  // Keep the all-screen roam model. Exclude readable content from target selection,
+  // and make any crossing invisible, rather than laying translucent art over words.
+  const protectedSelectors='.profile-controls,.profile-heading,.profile-navigation,.profile-content,.profile-image figcaption';
+  function protectedRects(radius=0) {
+    return [...dialog.querySelectorAll(protectedSelectors)].map(el=>el.getBoundingClientRect())
+      .filter(r=>r.width>0&&r.height>0).map(r=>({left:r.left-radius,right:r.right+radius,top:r.top-radius,bottom:r.bottom+radius}));
+  }
   function opacityAt(state,radius) {
     const x=state.x,y=state.y;
+    if(protectedRects(radius).some(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom))return 0;
     const focus=document.activeElement;
-    if(focus && focus!==document.body && nearRect(x,y,radius,focus.getBoundingClientRect()))return .12;
-    const controlSelector='button,a,input,select,textarea,summary,[contenteditable=true]';
-    for(const dx of [-radius*.5,0,radius*.5]) {
-      const under=document.elementFromPoint(x+dx,y);
-      if(under?.closest(controlSelector))return .12;
-    }
-    const reading=dialog.querySelector('.profile-content');
-    if(reading && nearRect(x,y,radius*.6,reading.getBoundingClientRect()))return .26;
-    const photo=dialog.querySelector('.profile-image');
-    if(photo && nearRect(x,y,radius*.5,photo.getBoundingClientRect()))return .65;
+    if(focus && focus!==document.body && nearRect(x,y,radius,focus.getBoundingClientRect()))return 0;
+    const photo=dialog.querySelector('.profile-image img');
+    if(photo && nearRect(x,y,radius*.5,photo.getBoundingClientRect()))return .72;
     return .94;
   }
   function start(id) {
@@ -174,7 +176,8 @@
     });
     let size=getSize();
     const model=createModel(size.width,size.height,size.radius,id);
-    let last=performance.now(),nextMeasure=0,nextOpacity=0,opacity=.55,desiredOpacity=.55;
+    let last=performance.now(),nextMeasure=0,nextOpacity=0,opacity=0,desiredOpacity=0;
+    model.avoid=protectedRects(size.radius);chooseTarget(model,Math.random);
     const run=generation;
     function draw(now) {
       if(run!==generation || currentId!==id || !dialog.open || !canAnimate() || document.hidden) {
@@ -188,11 +191,13 @@
         if(updated.width!==size.width || updated.height!==size.height || updated.radius!==size.radius){
           size=updated;resizeModel(model,size.width,size.height,size.radius);
         }
-        nextMeasure=now+180;
+        model.avoid=protectedRects(size.radius);
+        nextMeasure=now+120;
       }
       stepModel(model,elapsed);
-      if(now>=nextOpacity){desiredOpacity=opacityAt(model,size.radius);nextOpacity=now+100;}
-      opacity+=(desiredOpacity-opacity)*(1-Math.exp(-7*Math.min(elapsed,.05)));
+      if(now>=nextOpacity){desiredOpacity=opacityAt(model,size.radius+8);nextOpacity=now+50;}
+      if(desiredOpacity===0)opacity=0;
+      else opacity+=(desiredOpacity-opacity)*(1-Math.exp(-10*Math.min(elapsed,.05)));
       carrier.style.transform='translate3d('+model.x.toFixed(2)+'px,'+model.y.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+model.heading.toFixed(4)+'rad)';
       carrier.style.opacity=opacity.toFixed(3);
       layer.dataset.moving=model.speed>4?'true':'false';

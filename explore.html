@@ -8,12 +8,12 @@
   <title>Фотовикторина — Чешуя</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="type-display.css?v=3249d1f753a3">
-  <link rel="stylesheet" href="styles-eb69a5eb7b15.css">
+  <link rel="stylesheet" href="styles-eb69a5eb7b15.css?v=f7855593b446">
   <script defer src="species.js?v=804dfabced60"></script>
   <script defer src="quiz-data.js?v=b53c1ff50987"></script>
-  <script defer src="engagement.js?v=a203192133aa"></script>
+  <script defer src="engagement.js?v=a613e1fbdc65"></script>
   <link rel="canonical" href="https://ffgcar50-beep.github.io/cheshuya/explore.html">
-  <link rel="stylesheet" href="rights.css?v=f278d484de59">
+  <link rel="stylesheet" href="rights.css?v=05ae9c0b3b1a">
   <script defer src="origin-note.js?v=7faa8289b3cf"></script>
 </head>
 <body>
@@ -38,8 +38,9 @@
         <h1 id="engagement-title">Фотовикторина</h1>
       </div>
       <div id="quiz" class="quiz-panel">
-          <p class="quiz-intro">К каждому вопросу — три вида на фото. Выберите правильный ответ.</p>
-          <div id="quiz-game">
+          <p class="quiz-intro">К каждому вопросу — три варианта с названиями и фотографиями. Выберите ответ.</p>
+          <div id="quiz-fallback"><p>Для интерактивной викторины нужны JavaScript и данные вопросов. Пока можно изучить виды и фотографии в <a href="catalog.html">каталоге ящериц</a>.</p></div>
+          <div id="quiz-game" hidden>
             <p id="quiz-progress" class="quiz-progress" role="status"></p>
             <h2 id="quiz-question" tabindex="-1"></h2>
             <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
@@ -59,9 +60,9 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <a class="brand" href="index.html">Чешуя</a>
-      <p class="footer-rights-notice">Чешуя — образовательный атлас. Права на охраняемые оригинальные материалы сохранены. Фотографии и шрифты — по указанным лицензиям.</p>
+      <p class="footer-rights-notice">Образовательный атлас ящериц.</p>
       <div class="footer-rights-links">
-        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал: ffgcar50-beep.github.io/cheshuya/</a>
+        <a href="https://ffgcar50-beep.github.io/cheshuya/">Оригинал проекта</a>
         <a href="sources.html">Источники и фотографии</a>
         <a href="rights.html">Условия использования</a>
       </div>

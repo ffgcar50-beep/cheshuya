@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const W=960,H=560, world=$('game-world'), terrain=$('terrain'), objects=$('game-objects'), playerEl=$('game-player');
-  const species=(window.SPECIES||[]), art={...window.LIZARD_GECKO_ART,...window.LIZARD_OTHER_ART};
+  const species=Array.isArray(window.SPECIES)?window.SPECIES:[], art={...window.LIZARD_GECKO_ART,...window.LIZARD_OTHER_ART};
   const traits={
     leopard:['dry',['insect','spider'],'Под камнем','Каменистая равнина','Ночной маршрут'],
     crested:['forest',['insect','fruit'],'В густой листве','Влажный лес','Ночной маршрут'],
@@ -30,7 +30,7 @@
     snail:svg('<path d="M7 32q12-1 25 2l7-9 5 2-1 12H7Q2 36 7 32Z" fill="#ad9d69" stroke="#62563c"/><circle cx="21" cy="24" r="14" fill="#bf8b53" stroke="#6d4a2d" stroke-width="2"/><path d="M21 24q-6-7 1-8 10-1 9 9-2 11-13 8" fill="none" stroke="#775239" stroke-width="2"/>')
   };
   const shelterIcon=svg('<ellipse cx="48" cy="64" rx="42" ry="10" fill="#223228" opacity=".3"/><path d="M6 57Q8 20 40 13 75 4 89 56Z" fill="#9d9876" stroke="#515b49" stroke-width="3"/><path d="M22 58Q22 30 47 30 72 31 75 58Z" fill="#253b2d" stroke="#65684c" stroke-width="3"/><path d="M13 38 32 19 67 15 83 39" fill="none" stroke="#cdd2a5" stroke-width="2"/><path d="M14 60 80 59" stroke="#6b8153" stroke-width="4"/>','0 0 96 76');
-  let chosen=species[0], state=null, status='ready', last=0, keys=new Set(), target=null, elapsed=0, lastHUD=0, feedback='', overlayMode='start';
+  let chosen=species[0], state=null, status='ready', last=0, keys=new Set(), target=null, elapsed=0, lastHUD=0, feedback='', overlayMode='start', frameId=null;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const dirMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',W:'up',ц:'up',Ц:'up',s:'down',S:'down',ы:'down',Ы:'down',a:'left',A:'left',ф:'left',Ф:'left',d:'right',D:'right',в:'right',В:'right'};
   const pos=(el,x,y)=>{el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%'};
@@ -74,9 +74,44 @@
     playerEl.querySelector('.game-player-sprite').innerHTML=art[chosen.id]||'';
     pos(playerEl,470,280); playerEl.style.setProperty('--angle','0deg');
   }
+  const dpad=Array.from(document.querySelectorAll('.game-dpad button'));
+  const overlay=$('game-overlay'), overlayAction=$('overlay-action');
+  function focusVisible(el){
+    if(!el||el.hidden||el.disabled)return;
+    el.focus({preventScroll:true});
+    const r=el.getBoundingClientRect?.();
+    if(r&&(r.top<12||r.bottom>(window.innerHeight||document.documentElement.clientHeight)-12)) {
+      el.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+  }
+  function focusPlayArea(){
+    // Starting/resuming is intentional navigation: show the HUD, field and touch controls together.
+    if(window.innerWidth<=640) {
+      world.closest('.game-stage')?.scrollIntoView?.({block:'start',inline:'nearest',behavior:'instant'});
+    }
+    focusVisible(world);
+  }
+  function inPlayArea(el=document.activeElement){
+    return !!el&&(el===world||world.contains(el)||!!el.closest?.('.game-controls'));
+  }
+  function clearInput(){
+    target=null;keys.clear();dpad.forEach(el=>el.classList.remove('held'));
+    playerEl.classList.remove('moving');state?.npcs.forEach(n=>n.el.classList.remove('moving'));
+  }
+  function stopLoop(){if(frameId!==null){cancelAnimationFrame(frameId);frameId=null;}last=0;}
+  function startLoop(){if(frameId===null&&status==='playing')frameId=requestAnimationFrame(tick);}
+  function syncControls(){
+    const playing=status==='playing', selecting=status==='ready';
+    dpad.forEach(el=>{el.disabled=!playing;});
+    $('interact').disabled=!playing;$('pause').disabled=!playing;$('pause').textContent=status==='paused'?'На паузе':'Пауза';
+    $('species-select').disabled=!selecting;$('start').disabled=!selecting;
+    $('start').textContent=selecting?'Начать игру':'Игра начата';
+    $('reset').disabled=selecting;world.tabIndex=playing?0:-1;
+    world.classList.toggle('is-playing',playing);
+  }
   function setup(){
     const t=traits[chosen.id], suitable=t[1];
-    objects.replaceChildren();target=null;keys.clear();elapsed=0;last=0;lastHUD=0;
+    stopLoop();clearInput();objects.replaceChildren();elapsed=0;last=0;lastHUD=0;
     state={player:{x:470,y:280},angle:0,fullness:75,energy:90,score:0,rest:false,meet:false,won:false,food:[],npcs:[],shelter:null,avoidTime:0};
     const r=rand(734+chosen.id.charCodeAt(0)), points=[[135,116],[385,99],[663,104],[115,285],[324,244],[582,240],[170,440],[388,459],[617,421],[759,365],[824,200],[835,492]];
     if(chosen.id==='iguana') { points.splice(0,points.length,...[[742,80],[798,146],[790,225],[790,286],[750,350],[677,412],[640,466],[600,500],[860,394],[519,150],[850,100],[330,442]]) }
@@ -97,10 +132,10 @@
     });
     playerEl.querySelector('.game-player-sprite').innerHTML=art[chosen.id]||'';
     pos(playerEl,state.player.x,state.player.y);
-    status='playing';overlayMode='start';$('game-overlay').hidden=true;$('pause').disabled=false;$('interact').disabled=false;$('species-select').disabled=false;$('start').textContent='Начать заново';
-    $('pause').textContent='Пауза';say('Найди пищу своего вида. Подойди к предмету и нажми E или «Действие».');updateHUD();world.focus({preventScroll:true});
+    status='playing';overlayMode='start';overlay.hidden=true;overlayAction.hidden=true;syncControls();
+    say('Найди пищу своего вида. Подойди к предмету и нажми E или «Действие».');updateHUD();focusPlayArea();startLoop();
   }
-  function setGoal(id,done){const el=$(id);el.classList.toggle('done',done);el.querySelector('span').textContent=done?'✓':'○'}
+  function setGoal(id,done){const el=$(id);el.classList.toggle('done',done);el.querySelector('[aria-hidden]').textContent=done?'✓':'○';el.querySelector('.game-goal-status').textContent=done?'Выполнено':'Не выполнено'}
   function updateHUD(){
     if(!state)return;
     const f=Math.round(state.fullness),e=Math.round(state.energy);
@@ -114,11 +149,10 @@
     state.npcs.forEach(o=>list.push({...o,ref:o,kind:'npc'}));
     return list.map(o=>({...o,d:dist(state.player,o)})).filter(o=>o.d<80).sort((a,b)=>a.d-b.d)[0]||null;
   }
-  function showOverlay(mode,kicker,title,desc,button){
-    overlayMode=mode;$('overlay-kicker').textContent=kicker;$('overlay-title').textContent=title;$('overlay-text').textContent=desc;$('overlay-action').textContent=button;$('game-overlay').hidden=false;
-    target=null;keys.clear();document.querySelectorAll('.game-dpad .held').forEach(el=>el.classList.remove('held'));playerEl.classList.remove('moving');
-    state?.npcs.forEach(n=>n.el.classList.remove('moving'));
-    $('interact').disabled=true;$('overlay-action').focus({preventScroll:true});
+  function showOverlay(mode,kicker,title,desc,button,moveFocus=false){
+    overlayMode=mode;$('overlay-kicker').textContent=kicker;$('overlay-title').textContent=title;$('overlay-text').textContent=desc;overlayAction.textContent=button||'';overlayAction.hidden=mode==='start';overlay.hidden=false;
+    clearInput();stopLoop();syncControls();
+    if(moveFocus&&!overlayAction.hidden)focusVisible(overlayAction);
   }
   function interact(){
     if(status!=='playing'||!state)return;
@@ -137,24 +171,26 @@
     }
     updateHUD();
     if(state.score>=5&&state.rest&&state.meet&&!state.won){
-      state.won=true;status='victory';$('pause').disabled=true;showOverlay('continue','МАРШРУТ ЗАВЕРШЁН','Цели выполнены!','Пять порций пищи, отдых и наблюдение. Можно продолжить свободную прогулку или выбрать другой вид.','Продолжить прогулку');
+      const moveFocus=inPlayArea();state.won=true;status='victory';showOverlay('continue','МАРШРУТ ЗАВЕРШЁН','Цели выполнены!','Пять порций пищи, отдых и наблюдение. Можно продолжить свободную прогулку или выбрать другой вид.','Продолжить прогулку',moveFocus);say('Цели выполнены! Можно продолжить свободную прогулку.');
     }
   }
-  function pause(){
+  function pause(moveFocus=true){
     if(status==='playing'){
-      status='paused';$('pause').textContent='Продолжить';showOverlay('resume','ПЕРЕРЫВ','Пауза','Прогресс сохранён в этой прогулке.','Продолжить');
-    }else if(status==='paused'){resume()}
+      status='paused';showOverlay('resume','ПЕРЕРЫВ','Пауза','Прогресс сохранён в этой прогулке.','Продолжить прогулку',moveFocus);
+      say('Прогулка на паузе.');
+    }else if(status==='paused'&&moveFocus){resume()}
   }
-  function resume(){status='playing';$('game-overlay').hidden=true;$('interact').disabled=false;$('pause').disabled=false;$('pause').textContent='Пауза';last=0;world.focus({preventScroll:true});say('Прогулка продолжается.')}
-  function ready(){
-    status='ready';state=null;target=null;keys.clear();objects.replaceChildren();choose($('species-select').value);
+  function resume(){if(status!=='paused'&&status!=='victory')return;status='playing';overlay.hidden=true;overlayAction.hidden=true;syncControls();last=0;focusPlayArea();say('Прогулка продолжается.');startLoop();}
+  function ready(moveFocus=false){
+    stopLoop();clearInput();status='ready';state=null;objects.replaceChildren();choose($('species-select').value);
     $('fullness').value=75;$('energy').value=90;$('fullness-value').textContent='75%';$('energy-value').textContent='90%';$('food-count').textContent='0';
-    setGoal('goal-food',false);setGoal('goal-rest',false);setGoal('goal-meet',false);$('start').textContent='Начать игру';$('pause').disabled=true;$('pause').textContent='Пауза';
-    showOverlay('start','ЕСЛИ БЫ ТЫ БЫЛ ЯЩЕРИЦЕЙ','Выбери свой вид','Начни новую прогулку. У каждого вида своя среда и подходящая пища.','Начать игру');
+    setGoal('goal-food',false);setGoal('goal-rest',false);setGoal('goal-meet',false);
+    showOverlay('start','ЕСЛИ БЫ ТЫ БЫЛ ЯЩЕРИЦЕЙ','Выбери свой вид','У каждого вида своя среда и подходящая пища. Нажми «Начать игру» в панели выбора.','');
     say('Готов к исследованию.');
+    if(moveFocus)focusVisible($('species-select'));
   }
   function tick(now){
-    requestAnimationFrame(tick);
+    frameId=null;
     if(status!=='playing'||!state){last=0;return}
     const dt=last?Math.min((now-last)/1000,.05):0;last=now;elapsed+=dt;
     const p=state.player;
@@ -192,17 +228,18 @@
     if(close?.kind==='npc')text=close.hostile?'Территория':'Наблюдать';
     if(btn.dataset.action!==text){btn.dataset.action=text;btn.innerHTML=text+' <kbd>E</kbd>'}
     if(now-lastHUD>200){lastHUD=now;updateHUD()}
-    if(state.fullness<=0){status='lost';$('pause').disabled=true;showOverlay('restart','ПРОГУЛКА ЗАВЕРШЕНА','Пора подкрепиться','В игровой модели запас пищи иссяк. На новом маршруте собирай подходящую еду чаще.','Попробовать ещё раз');say('Прогулка завершена.')}
+    if(state.fullness<=0){const moveFocus=inPlayArea();status='lost';showOverlay('restart','ПРОГУЛКА ЗАВЕРШЕНА','Пора подкрепиться','В игровой модели запас пищи иссяк. На новом маршруте собирай подходящую еду чаще.','Попробовать ещё раз',moveFocus);say('Прогулка завершена.')}
+    startLoop();
   }
-  if(!species.length){say('Данные видов не загрузились. Обнови страницу.');return}
+  if(!species.length||!species.every(v=>v&&traits[v.id]))return;
   species.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;$('species-select').append(o)});
-  const requested=new URLSearchParams(location.search).get('species');choose(species.some(s=>s.id===requested)?requested:species[0].id);
-  $('species-select').addEventListener('change',()=>{ready();say('Выбран новый вид. Начни прогулку.')});
-  $('start').addEventListener('click',setup);$('reset').addEventListener('click',ready);$('interact').addEventListener('click',interact);$('pause').addEventListener('click',pause);
-  $('overlay-action').addEventListener('click',()=>{if(overlayMode==='resume'||overlayMode==='continue')resume();else setup()});
+  const requested=new URLSearchParams(location.search).get('species');$('species-select').value=species.some(s=>s.id===requested)?requested:species[0].id;ready();$('game-layout').hidden=false;$('game-fallback').hidden=true;
+  $('species-select').addEventListener('change',()=>{if(status!=='ready')return;ready();say('Выбран новый вид. Начни прогулку.')});
+  $('start').addEventListener('click',()=>{if(status==='ready')setup()});$('reset').addEventListener('click',()=>ready(true));$('interact').addEventListener('click',interact);$('pause').addEventListener('click',()=>pause(true));
+  overlayAction.addEventListener('click',()=>{if(overlayMode==='resume'||overlayMode==='continue')resume();else if(overlayMode==='restart'&&status==='lost')setup()});
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
-    if(e.key==='Escape'){if(status==='playing'||status==='paused'){e.preventDefault();pause()}return}
+    if(e.key==='Escape'){if(inPlayArea(e.target)&&(status==='playing'||status==='paused')){e.preventDefault();pause(true)}return}
     if(status!=='playing'||!(e.target===world||e.target.closest?.('.game-controls')))return;
     if(dirMap[e.key]){e.preventDefault();keys.add(dirMap[e.key]);return}
     if([' ','e','E','у','У'].includes(e.key)&&!e.repeat&&(e.key!==' '||e.target.tagName!=='BUTTON')){e.preventDefault();interact()}
@@ -219,7 +256,6 @@
     if(status!=='playing'||e.target.closest('button'))return;
     const r=world.getBoundingClientRect();target={x:clamp((e.clientX-r.left)/r.width*W,40,W-40),y:clamp((e.clientY-r.top)/r.height*H,38,H-38)};world.focus({preventScroll:true});
   });
-  window.addEventListener('blur',()=>{keys.clear();target=null;if(status==='playing')pause()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&status==='playing')pause()});
-  requestAnimationFrame(tick);
+  window.addEventListener('blur',()=>{keys.clear();target=null;if(status==='playing')pause(false)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&status==='playing')pause(false)});
 })();
