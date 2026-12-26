@@ -30,7 +30,7 @@
     game.hidden=false;result.hidden=true;
     $('quiz-progress').textContent='Вопрос '+(questionIndex+1)+' из '+questions.length;
     $('quiz-question').textContent=q.question;
-    feedback.hidden=true;feedback.replaceChildren();
+    feedback.hidden=true;feedback.replaceChildren();delete feedback.dataset.result;
     next.hidden=true;
     next.textContent=questionIndex===questions.length-1?(copy.finish||'Посмотреть результат'):(copy.next||'Следующий вопрос');
     const buttons=q.options.map(id=>{
@@ -57,9 +57,9 @@
       option.setAttribute('aria-disabled','true');
       if(!selected) option.tabIndex=-1;
       if(option.dataset.answer===q.correctId) { option.dataset.result='correct'; option.append(make('small','quiz-outcome',selected?'Верно':'Правильный ответ')); }
-      else if(selected) { option.dataset.result='incorrect'; option.append(make('small','quiz-outcome','Ваш ответ')); }
+      else if(selected) { option.dataset.result='incorrect'; option.append(make('small','quiz-outcome','Неверно — ваш ответ')); }
     }
-    feedback.hidden=false;
+    feedback.dataset.result=correct?'correct':'incorrect';feedback.hidden=false;
     feedback.append(make('strong','',correct?(copy.correct||'Верно!'):(copy.incorrect||'Неверно.')),document.createTextNode(' '+q.explanation));
     next.hidden=false;
   }
@@ -80,9 +80,6 @@
     }
   });
   $('quiz-restart').addEventListener('click',()=>{questionIndex=0;score=0;showQuestion(true);});
-  if(questions.length) showQuestion();
-  else {
-    $('quiz-progress').textContent='Викторина пока недоступна.';
-    options.hidden=true;
-  }
+  if(questions.length){showQuestion();$('quiz-fallback').hidden=true;}
+  else {game.hidden=true;}
 })();
